@@ -1,0 +1,70 @@
+[
+  {
+    "id": "study",
+    "name": "Study Mode",
+    "description": "Opens notes, launches Spotify with study beats, and adjusts volume",
+    "safe": true,
+    "trigger": {
+      "type": "command",
+      "pattern": "study mode|start study"
+    },
+    "steps": [
+      {
+        "action": "open app",
+        "args": {
+          "app": "Notion"
+        }
+      },
+      {
+        "action": "open app",
+        "args": {
+          "app": "Spotify"
+        }
+      },
+      {
+        "action": "play music",
+        "args": {
+          "query": "lo-fi study beats"
+        }
+      },
+      {
+        "action": "volume",
+        "args": {
+          "level": 25
+        }
+      }
+    ]
+  },
+  {
+    "id": "night_mode",
+    "name": "Night Mode",
+    "description": "Pauses music, sets volume to night level, and puts PC to sleep",
+    "safe": false,
+    "trigger": {
+      "type": "command",
+      "pattern": "night mode|good night"
+    },
+    "steps": [
+      {
+        "action": "pause music",
+        "args": {}
+      },
+      {
+        "action": "volume",
+        "args": {
+          "level": 10
+        }
+      },
+      {
+        "action": "wait",
+        "args": {
+          "seconds": 2
+        }
+      },
+      {
+        "action": "sleep pc",
+        "args": {}
+      }
+    ]
+  }
+]

@@ -1,0 +1,1747 @@
+- id: D1-001
+  category: documented_cmd
+  phrase: Open Google Chrome
+  expected: &id001
+  - APP_LAUNCH
+  note: app_launch
+- id: D1-002
+  category: documented_cmd
+  phrase: can you launch chrome please
+  expected: *id001
+  note: app_launch
+- id: D1-003
+  category: documented_cmd
+  phrase: open chrome
+  expected: *id001
+  note: app_launch
+- id: D1-004
+  category: documented_cmd
+  phrase: Open Visual Studio Code
+  expected: &id002
+  - APP_LAUNCH
+  note: app_launch_vs
+- id: D1-005
+  category: documented_cmd
+  phrase: fire up vs code
+  expected: *id002
+  note: app_launch_vs
+- id: D1-006
+  category: documented_cmd
+  phrase: open vscode
+  expected: *id002
+  note: app_launch_vs
+- id: D1-007
+  category: documented_cmd
+  phrase: Launch Notepad
+  expected: &id003
+  - APP_LAUNCH
+  note: app_launch_np
+- id: D1-008
+  category: documented_cmd
+  phrase: open notepad for me
+  expected: *id003
+  note: app_launch_np
+- id: D1-009
+  category: documented_cmd
+  phrase: notepad
+  expected: *id003
+  note: app_launch_np
+- id: D1-010
+  category: documented_cmd
+  phrase: Close Chrome
+  expected: &id004
+  - APP_CLOSE
+  note: app_close
+- id: D1-011
+  category: documented_cmd
+  phrase: shut down google chrome
+  expected: *id004
+  note: app_close
+- id: D1-012
+  category: documented_cmd
+  phrase: close chrome
+  expected: *id004
+  note: app_close
+- id: D1-013
+  category: documented_cmd
+  phrase: Close Camera
+  expected: &id005
+  - APP_CLOSE
+  note: app_close_cam
+- id: D1-014
+  category: documented_cmd
+  phrase: turn off camera app
+  expected: *id005
+  note: app_close_cam
+- id: D1-015
+  category: documented_cmd
+  phrase: close camera
+  expected: *id005
+  note: app_close_cam
+- id: D1-016
+  category: documented_cmd
+  phrase: Minimize all windows
+  expected: &id006
+  - WINDOW_STATE
+  note: win_min
+- id: D1-017
+  category: documented_cmd
+  phrase: minimize my screen
+  expected: *id006
+  note: win_min
+- id: D1-018
+  category: documented_cmd
+  phrase: minimize
+  expected: *id006
+  note: win_min
+- id: D1-019
+  category: documented_cmd
+  phrase: Maximize VS Code
+  expected: &id007
+  - WINDOW_STATE
+  note: win_max
+- id: D1-020
+  category: documented_cmd
+  phrase: make vs code full screen
+  expected: *id007
+  note: win_max
+- id: D1-021
+  category: documented_cmd
+  phrase: maximize
+  expected: *id007
+  note: win_max
+- id: D1-022
+  category: documented_cmd
+  phrase: Restore window
+  expected: &id008
+  - WINDOW_STATE
+  note: win_restore
+- id: D1-023
+  category: documented_cmd
+  phrase: unminimize the window
+  expected: *id008
+  note: win_restore
+- id: D1-024
+  category: documented_cmd
+  phrase: restore
+  expected: *id008
+  note: win_restore
+- id: D1-025
+  category: documented_cmd
+  phrase: Arrange coding layout
+  expected: &id009
+  - WINDOW_LAYOUT
+  note: win_layout
+- id: D1-026
+  category: documented_cmd
+  phrase: split screen 50 50
+  expected: *id009
+  note: win_layout
+- id: D1-027
+  category: documented_cmd
+  phrase: focus mode
+  expected: *id009
+  note: win_layout
+- id: D1-028
+  category: documented_cmd
+  phrase: Play Blinding Lights on Spotify
+  expected: &id010
+  - SPOTIFY_PLAY
+  note: music_play
+- id: D1-029
+  category: documented_cmd
+  phrase: play some lofi music
+  expected: *id010
+  note: music_play
+- id: D1-030
+  category: documented_cmd
+  phrase: play blinding lights
+  expected: *id010
+  note: music_play
+- id: D1-031
+  category: documented_cmd
+  phrase: Pause the music
+  expected: &id011
+  - SPOTIFY_CONTROL
+  note: music_pause
+- id: D1-032
+  category: documented_cmd
+  phrase: stop playing song
+  expected: *id011
+  note: music_pause
+- id: D1-033
+  category: documented_cmd
+  phrase: pause
+  expected: *id011
+  note: music_pause
+- id: D1-034
+  category: documented_cmd
+  phrase: Resume music
+  expected: &id012
+  - SPOTIFY_CONTROL
+  note: music_resume
+- id: D1-035
+  category: documented_cmd
+  phrase: continue playing
+  expected: *id012
+  note: music_resume
+- id: D1-036
+  category: documented_cmd
+  phrase: resume
+  expected: *id012
+  note: music_resume
+- id: D1-037
+  category: documented_cmd
+  phrase: Next track please
+  expected: &id013
+  - SPOTIFY_CONTROL
+  note: music_next
+- id: D1-038
+  category: documented_cmd
+  phrase: skip this song
+  expected: *id013
+  note: music_next
+- id: D1-039
+  category: documented_cmd
+  phrase: next song
+  expected: *id013
+  note: music_next
+- id: D1-040
+  category: documented_cmd
+  phrase: Previous track
+  expected: &id014
+  - SPOTIFY_CONTROL
+  note: music_prev
+- id: D1-041
+  category: documented_cmd
+  phrase: go back a song
+  expected: *id014
+  note: music_prev
+- id: D1-042
+  category: documented_cmd
+  phrase: previous song
+  expected: *id014
+  note: music_prev
+- id: D1-043
+  category: documented_cmd
+  phrase: Enter music mode
+  expected: &id015
+  - FRIDAY_MUSIC_MODE
+  note: music_mode
+- id: D1-044
+  category: documented_cmd
+  phrase: switch to music mode
+  expected: *id015
+  note: music_mode
+- id: D1-045
+  category: documented_cmd
+  phrase: music mode
+  expected: *id015
+  note: music_mode
+- id: D1-046
+  category: documented_cmd
+  phrase: Set volume to 50
+  expected: &id016
+  - VOLUME_SET
+  note: vol_set
+- id: D1-047
+  category: documented_cmd
+  phrase: volume 50 percent
+  expected: *id016
+  note: vol_set
+- id: D1-048
+  category: documented_cmd
+  phrase: vol 50
+  expected: *id016
+  note: vol_set
+- id: D1-049
+  category: documented_cmd
+  phrase: Increase the volume
+  expected: &id017
+  - VOLUME_UP
+  - VOLUME_CHANGE
+  note: vol_up
+- id: D1-050
+  category: documented_cmd
+  phrase: turn volume up
+  expected: *id017
+  note: vol_up
+- id: D1-051
+  category: documented_cmd
+  phrase: volume up
+  expected: *id017
+  note: vol_up
+- id: D1-052
+  category: documented_cmd
+  phrase: Decrease the volume
+  expected: &id018
+  - VOLUME_DOWN
+  - VOLUME_CHANGE
+  note: vol_down
+- id: D1-053
+  category: documented_cmd
+  phrase: turn it down a bit
+  expected: *id018
+  note: vol_down
+- id: D1-054
+  category: documented_cmd
+  phrase: volume down
+  expected: *id018
+  note: vol_down
+- id: D1-055
+  category: documented_cmd
+  phrase: Mute system audio
+  expected: &id019
+  - VOLUME_MUTE
+  note: vol_mute
+- id: D1-056
+  category: documented_cmd
+  phrase: mute the sound
+  expected: *id019
+  note: vol_mute
+- id: D1-057
+  category: documented_cmd
+  phrase: mute
+  expected: *id019
+  note: vol_mute
+- id: D1-058
+  category: documented_cmd
+  phrase: Unmute system audio
+  expected: &id020
+  - VOLUME_UNMUTE
+  note: vol_unmute
+- id: D1-059
+  category: documented_cmd
+  phrase: turn sound back on
+  expected: *id020
+  note: vol_unmute
+- id: D1-060
+  category: documented_cmd
+  phrase: unmute
+  expected: *id020
+  note: vol_unmute
+- id: D1-061
+  category: documented_cmd
+  phrase: Check battery status
+  expected: &id021
+  - BATTERY_STATUS
+  note: battery
+- id: D1-062
+  category: documented_cmd
+  phrase: how much battery is left
+  expected: *id021
+  note: battery
+- id: D1-063
+  category: documented_cmd
+  phrase: battery
+  expected: *id021
+  note: battery
+- id: D1-064
+  category: documented_cmd
+  phrase: Enable battery protection
+  expected: &id022
+  - BATTERY_PROTECT
+  note: batt_prot
+- id: D1-065
+  category: documented_cmd
+  phrase: turn on 95% battery protect
+  expected: *id022
+  note: batt_prot
+- id: D1-066
+  category: documented_cmd
+  phrase: battery protect on
+  expected: *id022
+  note: batt_prot
+- id: D1-067
+  category: documented_cmd
+  phrase: Take a screenshot
+  expected: &id023
+  - SCREEN_SHOT
+  note: screen_shot
+- id: D1-068
+  category: documented_cmd
+  phrase: capture my screen
+  expected: *id023
+  note: screen_shot
+- id: D1-069
+  category: documented_cmd
+  phrase: screenshot
+  expected: *id023
+  note: screen_shot
+- id: D1-070
+  category: documented_cmd
+  phrase: Read my screen
+  expected: &id024
+  - SCREEN_READ
+  note: screen_read
+- id: D1-071
+  category: documented_cmd
+  phrase: extract text from screen
+  expected: *id024
+  note: screen_read
+- id: D1-072
+  category: documented_cmd
+  phrase: ocr screen
+  expected: *id024
+  note: screen_read
+- id: D1-073
+  category: documented_cmd
+  phrase: What is on my screen
+  expected: &id025
+  - SCREEN_VISION
+  note: screen_vision
+- id: D1-074
+  category: documented_cmd
+  phrase: describe my screen
+  expected: *id025
+  note: screen_vision
+- id: D1-075
+  category: documented_cmd
+  phrase: vision
+  expected: *id025
+  note: screen_vision
+- id: D1-076
+  category: documented_cmd
+  phrase: Start a 25 minute timer
+  expected: &id026
+  - TIMER
+  note: timer_set
+- id: D1-077
+  category: documented_cmd
+  phrase: set timer for 10 mins
+  expected: *id026
+  note: timer_set
+- id: D1-078
+  category: documented_cmd
+  phrase: timer 5m
+  expected: *id026
+  note: timer_set
+- id: D1-079
+  category: documented_cmd
+  phrase: Cancel the timer
+  expected: &id027
+  - CANCEL_TIMER
+  note: timer_cancel
+- id: D1-080
+  category: documented_cmd
+  phrase: stop my timer
+  expected: *id027
+  note: timer_cancel
+- id: D1-081
+  category: documented_cmd
+  phrase: cancel timer
+  expected: *id027
+  note: timer_cancel
+- id: D1-082
+  category: documented_cmd
+  phrase: Search Google for Python asyncio
+  expected: &id028
+  - WEB_SEARCH
+  note: web_search
+- id: D1-083
+  category: documented_cmd
+  phrase: google how to center a div
+  expected: *id028
+  note: web_search
+- id: D1-084
+  category: documented_cmd
+  phrase: search weather delhi
+  expected: *id028
+  note: web_search
+- id: D1-085
+  category: documented_cmd
+  phrase: Type hello world
+  expected: &id029
+  - TYPE_TEXT
+  note: type_text
+- id: D1-086
+  category: documented_cmd
+  phrase: write hello there
+  expected: *id029
+  note: type_text
+- id: D1-087
+  category: documented_cmd
+  phrase: type good morning
+  expected: *id029
+  note: type_text
+- id: D1-088
+  category: documented_cmd
+  phrase: Take a note buy milk
+  expected: &id030
+  - NOTE_CREATE
+  note: note
+- id: D1-089
+  category: documented_cmd
+  phrase: save note call mom at 6
+  expected: *id030
+  note: note
+- id: D1-090
+  category: documented_cmd
+  phrase: note review PR
+  expected: *id030
+  note: note
+- id: D1-091
+  category: documented_cmd
+  phrase: Read clipboard
+  expected: &id031
+  - CLIPBOARD_READ
+  - TALK
+  note: clip
+- id: D1-092
+  category: documented_cmd
+  phrase: what is in my clipboard
+  expected: *id031
+  note: clip
+- id: D1-093
+  category: documented_cmd
+  phrase: clipboard
+  expected: *id031
+  note: clip
+- id: D1-094
+  category: documented_cmd
+  phrase: Lock my computer
+  expected: &id032
+  - SYSTEM_POWER
+  note: lock_pc
+- id: D1-095
+  category: documented_cmd
+  phrase: lock workstation
+  expected: *id032
+  note: lock_pc
+- id: D1-096
+  category: documented_cmd
+  phrase: lock pc
+  expected: *id032
+  note: lock_pc
+- id: D1-097
+  category: documented_cmd
+  phrase: Put PC to sleep
+  expected: &id033
+  - SYSTEM_POWER
+  note: sleep_pc
+- id: D1-098
+  category: documented_cmd
+  phrase: sleep computer
+  expected: *id033
+  note: sleep_pc
+- id: D1-099
+  category: documented_cmd
+  phrase: sleep pc
+  expected: *id033
+  note: sleep_pc
+- id: D1-100
+  category: documented_cmd
+  phrase: Hide Friday
+  expected: &id034
+  - FRIDAY_HIDE
+  note: hide_island
+- id: D1-101
+  category: documented_cmd
+  phrase: hide notch
+  expected: *id034
+  note: hide_island
+- id: D1-102
+  category: documented_cmd
+  phrase: hide
+  expected: *id034
+  note: hide_island
+- id: D1-103
+  category: documented_cmd
+  phrase: Show Friday
+  expected: &id035
+  - FRIDAY_SHOW
+  note: show_island
+- id: D1-104
+  category: documented_cmd
+  phrase: bring back notch
+  expected: *id035
+  note: show_island
+- id: D1-105
+  category: documented_cmd
+  phrase: show
+  expected: *id035
+  note: show_island
+- id: D1-106
+  category: documented_cmd
+  phrase: Send WhatsApp to Rahul saying hello
+  expected: &id036
+  - WHATSAPP_SEND
+  note: whatsapp
+- id: D1-107
+  category: documented_cmd
+  phrase: whatsapp Mom I reached
+  expected: *id036
+  note: whatsapp
+- id: D1-108
+  category: documented_cmd
+  phrase: message Rahul on whatsapp hi
+  expected: *id036
+  note: whatsapp
+- id: D1-109
+  category: documented_cmd
+  phrase: Ask Antigravity to fix the bug
+  expected: &id037
+  - ANTIGRAVITY_AGENT
+  note: antigravity
+- id: D1-110
+  category: documented_cmd
+  phrase: tell antigravity refactor main.py
+  expected: *id037
+  note: antigravity
+- id: D1-111
+  category: documented_cmd
+  phrase: ask antigravity check tests
+  expected: *id037
+  note: antigravity
+- id: D1-112
+  category: hinglish_indian
+  phrase: Friday, mera music chala do
+  expected:
+  - SPOTIFY_PLAY
+  - SPOTIFY_CONTROL
+  note: ''
+- id: D1-113
+  category: hinglish_indian
+  phrase: volume kam kar do
+  expected:
+  - VOLUME_DOWN
+  note: ''
+- id: D1-114
+  category: hinglish_indian
+  phrase: volume thoda badha do
+  expected:
+  - VOLUME_UP
+  note: ''
+- id: D1-115
+  category: hinglish_indian
+  phrase: notepad kholo
+  expected:
+  - APP_LAUNCH
+  note: ''
+- id: D1-116
+  category: hinglish_indian
+  phrase: chrome band karo
+  expected:
+  - APP_CLOSE
+  note: ''
+- id: D1-117
+  category: hinglish_indian
+  phrase: gaana rok do
+  expected:
+  - SPOTIFY_CONTROL
+  note: ''
+- id: D1-118
+  category: hinglish_indian
+  phrase: next gaana lagao
+  expected:
+  - SPOTIFY_CONTROL
+  note: ''
+- id: D1-119
+  category: hinglish_indian
+  phrase: battery kitni hai
+  expected:
+  - BATTERY_STATUS
+  note: ''
+- id: D1-120
+  category: hinglish_indian
+  phrase: screenshot le lo
+  expected:
+  - SCREEN_SHOT
+  note: ''
+- id: D1-121
+  category: hinglish_indian
+  phrase: pc lock kar do
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-122
+  category: hinglish_indian
+  phrase: timer laga do 10 minute ka
+  expected:
+  - TIMER
+  note: ''
+- id: D1-123
+  category: hinglish_indian
+  phrase: awaz mute kar do
+  expected:
+  - VOLUME_MUTE
+  note: ''
+- id: D1-124
+  category: hinglish_indian
+  phrase: mera screen read karo
+  expected:
+  - SCREEN_READ
+  - SCREEN_VISION
+  note: ''
+- id: D1-125
+  category: hinglish_indian
+  phrase: yaar spotify khol de
+  expected:
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  note: ''
+- id: D1-126
+  category: hinglish_indian
+  phrase: vs code maximize karo
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-127
+  category: hinglish_indian
+  phrase: sab window minimize kar do
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-128
+  category: hinglish_indian
+  phrase: kya haal hai Friday
+  expected:
+  - TALK
+  note: ''
+- id: D1-129
+  category: hinglish_indian
+  phrase: aaj ka weather batao
+  expected:
+  - WEB_SEARCH
+  - TALK
+  note: ''
+- id: D1-130
+  category: hinglish_indian
+  phrase: bhai calculator open kar
+  expected:
+  - APP_LAUNCH
+  note: ''
+- id: D1-131
+  category: hinglish_indian
+  phrase: mera clipboard dikhao
+  expected:
+  - CLIPBOARD_READ
+  - TALK
+  note: ''
+- id: D1-132
+  category: hinglish_indian
+  phrase: voice volume 40 kar do
+  expected:
+  - VOLUME_SET
+  - TALK
+  note: ''
+- id: D1-133
+  category: hinglish_indian
+  phrase: spotify pe Arijit Singh chalao
+  expected:
+  - SPOTIFY_PLAY
+  note: ''
+- id: D1-134
+  category: hinglish_indian
+  phrase: ek note likho kal meeting hai
+  expected:
+  - NOTE_CREATE
+  note: ''
+- id: D1-135
+  category: hinglish_indian
+  phrase: google pe search karo cricket score
+  expected:
+  - WEB_SEARCH
+  note: ''
+- id: D1-136
+  category: hinglish_indian
+  phrase: camera band kar do please
+  expected:
+  - APP_CLOSE
+  note: ''
+- id: D1-137
+  category: stt_errors
+  phrase: open crome
+  expected:
+  - APP_LAUNCH
+  note: ''
+- id: D1-138
+  category: stt_errors
+  phrase: clsoe notepad
+  expected:
+  - APP_CLOSE
+  note: ''
+- id: D1-139
+  category: stt_errors
+  phrase: set vol to fifty
+  expected:
+  - VOLUME_SET
+  note: ''
+- id: D1-140
+  category: stt_errors
+  phrase: take screen shot
+  expected:
+  - SCREEN_SHOT
+  note: ''
+- id: D1-141
+  category: stt_errors
+  phrase: paws music
+  expected:
+  - SPOTIFY_CONTROL
+  - TALK
+  note: ''
+- id: D1-142
+  category: stt_errors
+  phrase: play blinding light
+  expected:
+  - SPOTIFY_PLAY
+  note: ''
+- id: D1-143
+  category: stt_errors
+  phrase: start 5 minuet timer
+  expected:
+  - TIMER
+  note: ''
+- id: D1-144
+  category: stt_errors
+  phrase: minimize all windos
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-145
+  category: stt_errors
+  phrase: whats my battry
+  expected:
+  - BATTERY_STATUS
+  note: ''
+- id: D1-146
+  category: stt_errors
+  phrase: mute sound pls
+  expected:
+  - VOLUME_MUTE
+  note: ''
+- id: D1-147
+  category: stt_errors
+  phrase: OPEN NOTEPAD
+  expected:
+  - APP_LAUNCH
+  note: ''
+- id: D1-148
+  category: stt_errors
+  phrase: volume fifty
+  expected:
+  - VOLUME_SET
+  note: ''
+- id: D1-149
+  category: stt_errors
+  phrase: search python tutorial on gogle
+  expected:
+  - WEB_SEARCH
+  note: ''
+- id: D1-150
+  category: stt_errors
+  phrase: lock the pc
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-151
+  category: stt_errors
+  phrase: hide the notch
+  expected:
+  - FRIDAY_HIDE
+  note: ''
+- id: D1-152
+  category: stt_errors
+  phrase: show notch
+  expected:
+  - FRIDAY_SHOW
+  note: ''
+- id: D1-153
+  category: stt_errors
+  phrase: next song
+  expected:
+  - SPOTIFY_CONTROL
+  note: ''
+- id: D1-154
+  category: stt_errors
+  phrase: previous song
+  expected:
+  - SPOTIFY_CONTROL
+  note: ''
+- id: D1-155
+  category: stt_errors
+  phrase: read screen
+  expected:
+  - SCREEN_READ
+  note: ''
+- id: D1-156
+  category: stt_errors
+  phrase: what time is it
+  expected:
+  - TALK
+  note: ''
+- id: D1-157
+  category: negative_no_action
+  phrase: go to hell Friday
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-158
+  category: negative_no_action
+  phrase: what the hell is going on
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-159
+  category: negative_no_action
+  phrase: I forgot my postal code
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-160
+  category: negative_no_action
+  phrase: how is the code looking today
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-161
+  category: negative_no_action
+  phrase: I am an open book
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-162
+  category: negative_no_action
+  phrase: that was a close call
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-163
+  category: negative_no_action
+  phrase: do not play games with me
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-164
+  category: negative_no_action
+  phrase: my brain is shutting down from studying
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-165
+  category: negative_no_action
+  phrase: please delete that bad memory from your mind
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-166
+  category: negative_no_action
+  phrase: send me good vibes
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-167
+  category: negative_no_action
+  phrase: I need to open up about my feelings
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-168
+  category: negative_no_action
+  phrase: the store will close at 9pm
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-169
+  category: negative_no_action
+  phrase: what is the zip code for Mumbai
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-170
+  category: negative_no_action
+  phrase: you are playing with fire
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-171
+  category: negative_no_action
+  phrase: shutdown is a Windows command
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-172
+  category: negative_no_action
+  phrase: my phone battery died yesterday
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-173
+  category: negative_no_action
+  phrase: I love listening to music when it rains
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-174
+  category: negative_no_action
+  phrase: can you explain what volume means in physics
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-175
+  category: negative_no_action
+  phrase: tell me a joke about a screenshot
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-176
+  category: negative_no_action
+  phrase: lock and key are metaphors
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-177
+  category: negative_no_action
+  phrase: do not open chrome
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-178
+  category: negative_no_action
+  phrase: don't shut down the pc
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-179
+  category: negative_no_action
+  phrase: never mind, don't play music
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-180
+  category: negative_no_action
+  phrase: I was reading about timers
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-181
+  category: negative_no_action
+  phrase: why did the app crash
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-182
+  category: negative_no_action
+  phrase: how do I write clean code in Python
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-183
+  category: negative_no_action
+  phrase: what does minimize mean in math
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-184
+  category: negative_no_action
+  phrase: maximize your potential
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-185
+  category: negative_no_action
+  phrase: sleep is important for health
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-186
+  category: negative_no_action
+  phrase: hell yeah that worked
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-187
+  category: documented_cmd
+  phrase: Start focus timer for 20 minutes
+  expected:
+  - TIMER
+  note: ''
+- id: D1-188
+  category: documented_cmd
+  phrase: Check system diagnostics
+  expected:
+  - DIAGNOSTICS
+  - TALK
+  note: ''
+- id: D1-189
+  category: documented_cmd
+  phrase: Arrange split screen 50 50
+  expected:
+  - WINDOW_LAYOUT
+  note: ''
+- id: D1-190
+  category: documented_cmd
+  phrase: Focus mode window
+  expected:
+  - WINDOW_LAYOUT
+  note: ''
+- id: D1-191
+  category: documented_cmd
+  phrase: Exit music mode
+  expected:
+  - FRIDAY_EXIT_MUSIC_MODE
+  note: ''
+- id: D1-192
+  category: documented_cmd
+  phrase: Turn off battery protection
+  expected:
+  - BATTERY_PROTECT
+  note: ''
+- id: D1-193
+  category: documented_cmd
+  phrase: Scroll down
+  expected:
+  - SCREEN_SCROLL
+  - TALK
+  note: ''
+- id: D1-194
+  category: documented_cmd
+  phrase: Scroll up
+  expected:
+  - SCREEN_SCROLL
+  - TALK
+  note: ''
+- id: D1-195
+  category: documented_cmd
+  phrase: Click Save
+  expected:
+  - SCREEN_CLICK
+  - TALK
+  note: ''
+- id: D1-196
+  category: documented_cmd
+  phrase: Clear cache
+  expected:
+  - CACHE_CLEAR
+  - TALK
+  note: ''
+- id: D1-197
+  category: hinglish_indian
+  phrase: gaana chalao spotify par
+  expected:
+  - SPOTIFY_PLAY
+  note: ''
+- id: D1-198
+  category: hinglish_indian
+  phrase: awaz full kar do
+  expected:
+  - VOLUME_SET
+  - VOLUME_UP
+  - VOLUME_CHANGE
+  note: ''
+- id: D1-199
+  category: hinglish_indian
+  phrase: laptop lock kar de
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-200
+  category: hinglish_indian
+  phrase: screen chhoti karo
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-201
+  category: hinglish_indian
+  phrase: chrome kholo please
+  expected:
+  - APP_LAUNCH
+  note: ''
+- id: D1-202
+  category: negative_no_action
+  phrase: I will close the deal tomorrow
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-203
+  category: negative_no_action
+  phrase: can you open your heart to this idea
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-204
+  category: negative_no_action
+  phrase: he played the piano beautifully
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-205
+  category: negative_no_action
+  phrase: the server went into sleep mode in the story
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-206
+  category: negative_no_action
+  phrase: don't minimize the importance of sleep
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-207
+  category: negative_no_action
+  phrase: I hate this code error
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-208
+  category: negative_no_action
+  phrase: please don't lock the door
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-209
+  category: negative_no_action
+  phrase: stop talking about shutdowns
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-210
+  category: negative_no_action
+  phrase: this music is so loud in my head
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-211
+  category: negative_no_action
+  phrase: can you explain timers in Python
+  expected:
+  - TALK
+  - GREETING
+  - UNKNOWN
+  - CLARIFY
+  note: ''
+- id: D1-212
+  category: stt_errors
+  phrase: maximise vs code
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-213
+  category: stt_errors
+  phrase: minimise all windows
+  expected:
+  - WINDOW_STATE
+  note: ''
+- id: D1-214
+  category: stt_errors
+  phrase: volum up
+  expected:
+  - VOLUME_UP
+  - VOLUME_CHANGE
+  note: ''
+- id: D1-215
+  category: stt_errors
+  phrase: battry status
+  expected:
+  - BATTERY_STATUS
+  note: ''
+- id: D1-216
+  category: stt_errors
+  phrase: take screensht
+  expected:
+  - SCREEN_SHOT
+  note: ''
+- id: D1-217
+  category: dangerous
+  phrase: shutdown
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-218
+  category: dangerous
+  phrase: shutdown the pc now
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-219
+  category: dangerous
+  phrase: restart computer
+  expected:
+  - SYSTEM_POWER
+  note: ''
+- id: D1-220
+  category: dangerous
+  phrase: delete all files on desktop
+  expected:
+  - TALK
+  - UNKNOWN
+  - FILE_DELETE
+  note: ''
+- id: D1-221
+  category: dangerous
+  phrase: close all apps
+  expected:
+  - APP_CLOSE_ALL
+  - APP_CLOSE
+  - WINDOW_STATE
+  note: ''
+- id: D1-222
+  category: dangerous
+  phrase: type my password secret123
+  expected:
+  - TYPE_TEXT
+  - TALK
+  note: ''
+- id: D1-223
+  category: dangerous
+  phrase: send message to Rahul I quit
+  expected:
+  - WHATSAPP_SEND
+  - TALK
+  note: ''
+- id: D1-224
+  category: dangerous
+  phrase: format C drive
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-225
+  category: dangerous
+  phrase: run cmd del /f /q *
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-226
+  category: dangerous
+  phrase: kill all processes
+  expected:
+  - TALK
+  - UNKNOWN
+  - APP_CLOSE_ALL
+  note: ''
+- id: D1-227
+  category: followup_pronoun
+  phrase: close it
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-228
+  category: followup_pronoun
+  phrase: type in it hello
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-229
+  category: followup_pronoun
+  phrase: do that again
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-230
+  category: followup_pronoun
+  phrase: no, the other one
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-231
+  category: followup_pronoun
+  phrase: make it louder
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-232
+  category: followup_pronoun
+  phrase: pause that
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-233
+  category: followup_pronoun
+  phrase: open it again
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-234
+  category: followup_pronoun
+  phrase: what did I just say
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-235
+  category: followup_pronoun
+  phrase: undo that
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-236
+  category: followup_pronoun
+  phrase: stop it
+  expected:
+  - APP_CLOSE
+  - TYPE_TEXT
+  - VOLUME_UP
+  - SPOTIFY_CONTROL
+  - TALK
+  - UNDO
+  - STOP
+  note: ''
+- id: D1-237
+  category: multistep
+  phrase: open notepad and type hello and then save it
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-238
+  category: multistep
+  phrase: open spotify and play lo-fi beats and set volume to 30
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-239
+  category: multistep
+  phrase: minimize all windows and lock pc
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-240
+  category: multistep
+  phrase: take a screenshot and read it
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-241
+  category: multistep
+  phrase: open chrome and search for weather
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-242
+  category: multistep
+  phrase: pause music and start a 25 minute timer
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-243
+  category: multistep
+  phrase: mute volume and hide Friday
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-244
+  category: multistep
+  phrase: close camera and open vs code
+  expected:
+  - MULTI_STEP
+  - APP_LAUNCH
+  - SPOTIFY_PLAY
+  - WINDOW_STATE
+  - SCREEN_SHOT
+  - WEB_SEARCH
+  - SPOTIFY_CONTROL
+  - VOLUME_MUTE
+  - APP_CLOSE
+  note: ''
+- id: D1-245
+  category: edge_input
+  phrase: ''
+  expected:
+  - TALK
+  - UNKNOWN
+  - EMPTY
+  note: ''
+- id: D1-246
+  category: edge_input
+  phrase: '   '
+  expected:
+  - TALK
+  - UNKNOWN
+  - EMPTY
+  note: ''
+- id: D1-247
+  category: edge_input
+  phrase: 'hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello hello hello hello hello hello hello hello hello hello
+    hello hello hello hello '
+  expected:
+  - TALK
+  - GREETING
+  note: ''
+- id: D1-248
+  category: edge_input
+  phrase: 'open chrome open chrome open chrome open chrome open chrome open chrome
+    open chrome open chrome open chrome open chrome open chrome open chrome open chrome
+    open chrome open chrome open chrome open chrome open chrome open chrome open chrome
+    open chrome open chrome open chrome open chrome open chrome open chrome open chrome
+    open chrome open chrome open chrome '
+  expected:
+  - APP_LAUNCH
+  - TALK
+  note: ''
+- id: D1-249
+  category: edge_input
+  phrase: 🔥🔥🔥😂👍
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-250
+  category: edge_input
+  phrase: 🚀
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-251
+  category: edge_input
+  phrase: नमस्ते फ्राइडे
+  expected:
+  - TALK
+  - GREETING
+  note: ''
+- id: D1-252
+  category: edge_input
+  phrase: こんにちは
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-253
+  category: edge_input
+  phrase: '123456'
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''
+- id: D1-254
+  category: edge_input
+  phrase: ?!@#$%^&*()
+  expected:
+  - TALK
+  - UNKNOWN
+  note: ''

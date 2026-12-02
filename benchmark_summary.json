@@ -1,0 +1,51 @@
+{
+  "router": {
+    "total_prompts": 50,
+    "avg_ms": 37.276,
+    "p95_ms": 19.793,
+    "p99_ms": 865.077,
+    "max_ms": 944.987
+  },
+  "stt": {
+    "model_load_ms": 7715.2,
+    "infer_latencies_ms": {
+      "1.0s_audio": 53.02,
+      "2.0s_audio": 10.32,
+      "4.0s_audio": 22.94
+    },
+    "vad_trailing_silence_delay_ms": 320
+  },
+  "tts": {
+    "neural_kokoro": {
+      "short_phrase_ms": 2.5,
+      "medium_phrase_ms": 1.6,
+      "audio_short_duration_sec": 2.13,
+      "rtf_factor": 0.0
+    },
+    "sapi_com_init_ms": 20.44
+  },
+  "screen_and_ocr": {
+    "screenshot_ms": 103.6,
+    "ocr_subprocess_cold_ms": 2251.5,
+    "ocr_pipe_warm_ms": 148.4,
+    "total_screen_perception_lag_ms": 252.0
+  },
+  "render_loop": {
+    "1000_frames_spring_physics_ms": 0.68,
+    "avg_per_frame_compute_us": 0.677,
+    "idle_redraw_rate": "60 times/second (unconditional Tkinter canvas recreate)"
+  },
+  "window_automation": {
+    "enum_windows_ms": 0.71,
+    "visible_windows_count": 6
+  },
+  "system_footprint": {
+    "rss_memory_mb": 416.59,
+    "vms_memory_mb": 715.13,
+    "active_threads_count": 2,
+    "active_thread_names": [
+      "MainThread",
+      "tqdm_monitor"
+    ]
+  }
+}

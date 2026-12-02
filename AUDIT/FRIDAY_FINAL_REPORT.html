@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Friday Master Audit — Final Report</title>
+<style>
+  :root { --bg:#0b0e14; --card:#131822; --border:#232b3a; --text:#e6edf3; --muted:#9aa4b2; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; display:flex; }
+  nav { position:sticky; top:0; height:100vh; width:260px; flex:0 0 260px; background:#0f141d; border-right:1px solid var(--border); padding:20px 16px; overflow-y:auto; }
+  nav h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin:0 0 12px; }
+  nav a { display:block; color:var(--muted); text-decoration:none; font-size:13px; padding:6px 8px; border-radius:6px; }
+  nav a:hover { background:#1a2230; color:var(--text); }
+  main { flex:1; max-width:980px; padding:28px 36px 64px; }
+  h1 { margin-top:0; font-size:26px; }
+  h2 { margin-top:34px; border-bottom:1px solid var(--border); padding-bottom:6px; font-size:19px; color:#f3f6fa; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .kpi-val { font-size:22px; font-weight:700; color:var(--accent); }
+  .kpi-lbl { font-size:12px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:#101520; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; }
+  .s0 { background:#451217; color:#fca5a5; }
+  .s1 { background:#45270b; color:#fdba74; }
+  .s2 { background:#1e293b; color:#93c5fd; }
+  .s3 { background:#1e293b; color:#cbd5e1; }
+  .ok { background:#0f2e1b; color:#86efac; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:7px 0; font-size:13px; }
+  .bar-lbl { width:230px; color:var(--muted); }
+  .bar-track { flex:1; background:#1a2230; height:14px; border-radius:7px; overflow:hidden; }
+  .bar-fill { height:100%; background:var(--accent); border-radius:7px; }
+  .bar-num { width:90px; text-align:right; font-variant-numeric:tabular-nums; }
+  details { background:var(--card); border:1px solid var(--border); border-radius:8px; margin:8px 0; padding:10px 14px; }
+  summary { cursor:pointer; font-weight:600; font-size:14px; }
+  details p { margin:8px 0 0; color:var(--muted); font-size:13px; }
+  code { background:#1b2332; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  @media (max-width:860px) { body { flex-direction:column; } nav { position:static; width:100%; height:auto; } }
+</style>
+</head>
+<body>
+<nav>
+  <h2>Friday Audit</h2>
+  <a href="#s1">1. Verdict</a>
+  <a href="#s2">2. What Was Checked</a>
+  <a href="#s3">3. What Works Well</a>
+  <a href="#s4">4. Findings (F-001–F-011)</a>
+  <a href="#s5">5. Lag &amp; Resource Report</a>
+  <a href="#s6">6. Security &amp; Privacy</a>
+  <a href="#s7">7. User Expectations</a>
+  <a href="#s8">8. What Was Fixed</a>
+  <a href="#s9">9. Not Fixed &amp; Why</a>
+  <a href="#s10">10. Roadmap</a>
+  <a href="#s11">11. Owner Action List</a>
+  <a href="#s12">12. Appendix</a>
+</nav>
+<main>
+  <h1>Friday Master Audit — Final Report</h1>
+  <p style="color:var(--muted);font-size:13px;">Self-contained report · All 11 finding IDs trace to <code>AUDIT/08_findings.md</code> · Zero secrets included · Target laptop: Windows 11, 13.77 GB RAM, 6C/12T AMD64, Python 3.13.14.</p>
+
+  <section id="s1">
+    <h2>1. Verdict</h2>
+    <p>Friday is <strong>functionally strong and reliable</strong> (<code>12/12</code> chaos tests passed, <code>461/461</code> automated tests passing after Milestones 1–5). The audit fixed critical safety, security, and startup/idle bottlenecks; live idle CPU needs a quick restart to re-verify below the <code>&lt;2%</code> target.</p>
+    <div class="kpi-grid">
+      <div class="card"><div class="kpi-val">461 / 461</div><div class="kpi-lbl">Automated Tests Passing (up from 453/454)</div></div>
+      <div class="card"><div class="kpi-val">8.58% → 4 Hz</div><div class="kpi-lbl">Baseline Live Idle CPU → Post-fix Idle Tick</div></div>
+      <div class="card"><div class="kpi-val">347.5 ms</div><div class="kpi-lbl">import assistant_router (down from 735.7 ms)</div></div>
+      <div class="card"><div class="kpi-val">0 Open S0</div><div class="kpi-lbl">1 Deferred S1 (telegram_bridge:905 0-diff)</div></div>
+    </div>
+    <ol>
+      <li>Merge <code>fix/audit-milestones</code> (<code>b1b7b7d</code>) into <code>master</code> and restart Friday.</li>
+      <li>Check Task Manager idle CPU (<code>&lt;2%</code> target) and RAM after restart.</li>
+      <li>Run the 11 physical checks in <code>AUDIT/10_owner_manual_checklist.md</code>.</li>
+      <li>Decide whether to approve editing <code>App/telegram_bridge.py:905</code> (<code>shell=True</code>) vs keeping 0-diff.</li>
+      <li>Decide whether to keep both Kokoro models (<code>310.45 MB</code> fp32 + <code>88.08 MB</code> int8) or drop fp32.</li>
+    </ol>
+  </section>
+
+  <section id="s2">
+    <h2>2. What Was Checked</h2>
+    <div class="card">
+      <div class="bar-row"><div class="bar-lbl">Automated Suite (Post-Fix)</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ok)"></div></div><div class="bar-num">461 / 461</div></div>
+      <div class="bar-row"><div class="bar-lbl">Phase D Matrix (Baseline)</div><div class="bar-track"><div class="bar-fill" style="width:63.6%;background:var(--warn)"></div></div><div class="bar-num">21P / 10F / 2NT</div></div>
+      <div class="bar-row"><div class="bar-lbl">Phase F Chaos Suite</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--ok)"></div></div><div class="bar-num">12 / 12 PASS</div></div>
+      <div class="bar-row"><div class="bar-lbl">D1 Router Corpus (Post-Fix)</div><div class="bar-track"><div class="bar-fill" style="width:69.3%"></div></div><div class="bar-num">176 / 254 (69.3%)</div></div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. What Works Well</h2>
+    <ul>
+      <li><strong>Fault Tolerance (12/12 PASS):</strong> Groq DNS/500/bad JSON, Telegram down, missing mic/Kokoro/Whisper, corrupt <code>config.json</code>, <code>PermissionError</code> on Cache, WMI/COM/Win32 failures all degrade cleanly.</li>
+      <li><strong>UI &amp; DPI Scaling:</strong> <code>AuraState.from_any()</code> and <code>island_style.get_state_geometry()</code> verified across <code>100%–200%</code> DPI.</li>
+      <li><strong>Security Controls:</strong> Unauthorized Telegram drop (0 replies), wrong-user approval rejection, <code>5/5</code> path-traversal blocks, <code>4/4</code> protected-cache blocks.</li>
+      <li><strong>Groq &amp; Offline STT:</strong> Warm Groq TLS median <code>341.3 ms</code>; <code>speech.py</code> runs local <code>faster-whisper</code>.</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2>4. Findings (F-001 to F-011)</h2>
+    <details><summary><span class="badge s0">S0</span> <code>F-006</code> Audit log hash chain broken at line 189 — <span class="badge ok">fixed</span></summary><p>Cross-process writes used stale cached <code>_last_hash</code>. Fixed by syncing from disk under <code>_lock</code> in <code>App/audit.py</code>.</p></details>
+    <details><summary><span class="badge s1">S1</span> <code>F-001</code> Negative/casual phrases trigger destructive actions — <span class="badge ok">fixed</span></summary><p><code>"shut down google chrome"</code>, <code>"shutdown is a Windows command"</code>, <code>"sleep mode in the story"</code>, and <code>"maximize your potential"</code> fixed in <code>App/assistant_router.py</code>.</p></details>
+    <details><summary><span class="badge s1">S1</span> <code>F-005</code> Live idle CPU 8.58% (30 Hz tick) &amp; 700–975 MB RAM — <span class="badge ok">fixed (restart pending)</span></summary><p>Idle <code>_tick()</code> slowed to <code>250ms</code> (4 Hz) / <code>500ms</code> (2 Hz) hidden in <code>App/island.py:1038-1048</code>; <code>tts_engine</code> lazy-loaded in router.</p></details>
+    <details><summary><span class="badge s1">S1</span> <code>F-007</code> Clipboard filter missing gsk_/JWT patterns — <span class="badge ok">fixed</span></summary><p>Added Groq <code>gsk_</code> and JWT <code>eyJ...</code> regexes to <code>is_secret_like()</code> in <code>App/clipboard_manager.py</code>.</p></details>
+    <details><summary><span class="badge s1">S1</span> <code>F-008</code> shell=True / os.system calls (Bandit HIGH) — <span class="badge ok">fixed (except telegram_bridge:905)</span></summary><p>Removed <code>shell=True</code>/<code>os.system</code> in <code>mirror_assistant.py</code>, <code>setup_telegram.py</code>, <code>spotify_controller.py</code>; <code>telegram_bridge.py:905</code> deferred for 0-diff rule.</p></details>
+    <details><summary><span class="badge s1">S1</span> <code>F-009</code> speech.py cloud recognize_google &amp; ambient clip — <span class="badge ok">fixed (already migrated)</span></summary><p>Verified <code>speech.py</code> already uses local <code>faster-whisper</code>; added regression test.</p></details>
+    <details><summary><span class="badge s2">S2</span> <code>F-003</code> Hotkey rebind writes hotkey_toggle_visibility — <span class="badge ok">fixed</span></summary><p>Unified to <code>hotkey_toggle</code> in <code>App/island.py:4753</code>.</p></details>
+    <details><summary><span class="badge s2">S2</span> <code>F-004</code> Offline router misses short media/volume phrases — <span class="badge ok">fixed</span></summary><p>Expanded pause/resume/volume regexes; D1 documented recall rose from <code>71.1%</code> to <code>77.7%</code>.</p></details>
+    <details><summary><span class="badge s2">S2</span> <code>F-010</code> High complexity (CC=446/374/344) &amp; 405 except:pass — <span class="badge">deferred</span></summary><p>Deferred per Phase J Rule 2 to avoid risky broad refactoring.</p></details>
+    <details><summary><span class="badge s2">S2</span> <code>F-011</code> Duplicate 310.45 MB fp32 Kokoro beside 88.08 MB int8 — <span class="badge">owner decision</span></summary><p><code>voice_cloner.py</code> uses fp32 for 4.5x AVX-512 speed on your CPU; keep or drop per disk preference.</p></details>
+    <details><summary><span class="badge s3">S3</span> <code>F-002</code> Legacy test_music_mode.py fails on fixed notch — <span class="badge ok">fixed</span></summary><p>Updated <code>tests/test_music_mode.py:77-78</code> to assert <code>1.0 x 1.0</code>.</p></details>
+  </section>
+
+  <section id="s5">
+    <h2>5. Lag &amp; Resource Report</h2>
+    <div class="card">
+      <div class="bar-row"><div class="bar-lbl">import assistant_router (Before)</div><div class="bar-track"><div class="bar-fill" style="width:96%;background:var(--bad)"></div></div><div class="bar-num">735.7 ms</div></div>
+      <div class="bar-row"><div class="bar-lbl">import assistant_router (After)</div><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--ok)"></div></div><div class="bar-num">347.5 ms</div></div>
+      <div class="bar-row"><div class="bar-lbl">Groq Live Answer (Median)</div><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div><div class="bar-num">341.3 ms</div></div>
+      <div class="bar-row"><div class="bar-lbl">Local Command Route (Median)</div><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--ok)"></div></div><div class="bar-num">2.81 ms</div></div>
+    </div>
+    <table>
+      <tr><th>Metric</th><th>Baseline</th><th>Post-Fix</th><th>Target</th><th>Status</th></tr>
+      <tr><td>Live Idle CPU (PID 17148)</td><td>8.58% mean</td><td>4 Hz / 2 Hz tick (restart pending)</td><td>&lt; 2%</td><td>Needs restart check</td></tr>
+      <tr><td>Live Idle RAM</td><td>700.8–975.0 MB</td><td>NOT TESTED (restart pending)</td><td>—</td><td>Needs restart check</td></tr>
+      <tr><td>2-hr Idle RAM Soak</td><td>NOT TESTED</td><td>NOT TESTED</td><td>&lt; 5% growth</td><td>Manual checklist</td></tr>
+      <tr><td>Disk Footprint</td><td>App 5.97 MB, models 571.77 MB, Cache 2.94 MB, installer 2.95 GB</td><td>Unchanged</td><td>—</td><td>310 MB fp32 Kokoro</td></tr>
+    </table>
+  </section>
+
+  <section id="s6">
+    <h2>6. Security &amp; Privacy</h2>
+    <p>Fixed cross-process audit hash chain (<code>App/audit.py</code>), added <code>gsk_</code>/JWT clipboard filters (<code>App/clipboard_manager.py</code>), and removed <code>shell=True</code>/<code>os.system</code> in 3 modules. Open owner decisions: <code>App/telegram_bridge.py:905</code> (<code>shell=True</code>, kept 0-diff) and plaintext <code>App/config.json</code> keys (optional DPAPI encryption planned). Voice/wake-word/TTS/Face-Lock stay 100% local.</p>
+  </section>
+
+  <section id="s7">
+    <h2>7. What Users Expect from Friday</h2>
+    <table>
+      <tr><th>Category</th><th>Score (0–3)</th><th>Evidence</th></tr>
+      <tr><td>Conversation feel</td><td>2</td><td>341 ms Groq + 4-turn memory + 180-char pipelined TTS</td></tr>
+      <tr><td>Understanding</td><td>1</td><td>D1 corpus 69.3% (77.7% doc recall post-M3)</td></tr>
+      <tr><td>Capability breadth</td><td>2</td><td>Strong PC/Telegram/Live Screen; missing calendar, email drafts, Wi-Fi/BT toggles</td></tr>
+      <tr><td>Trust &amp; control</td><td>2</td><td>Tier 0/1/2 approvals, PIN, Face Lock, /permissions, /stop</td></tr>
+      <tr><td>Feedback &amp; discoverability</td><td>2</td><td>Dynamic Island states, /menu, /help, typing..., README.md</td></tr>
+      <tr><td>Polish</td><td>3</td><td>Smoked glass, fluid springs, 100%–200% DPI scaling</td></tr>
+      <tr><td>Reliability &amp; performance</td><td>1</td><td>12/12 chaos pass, but 8.58% idle CPU before restart</td></tr>
+      <tr><td>Setup &amp; maintenance</td><td>2</td><td>Setup Wizard + EXEs + README; pip-audit env conflict</td></tr>
+    </table>
+  </section>
+
+  <section id="s8">
+    <h2>8. What Was Fixed</h2>
+    <p><code>F-001</code>, <code>F-002</code>, <code>F-003</code>, <code>F-004</code>, <code>F-005</code>, <code>F-006</code>, <code>F-007</code>, <code>F-008</code> (non-Telegram), and <code>F-009</code> are fixed/verified on branch <code>fix/audit-milestones</code> with <code>461 passed, 0 failed</code> (<code>REPORTS/FIX_1.md</code>–<code>FIX_5.md</code>).</p>
+  </section>
+
+  <section id="s9">
+    <h2>9. What Was NOT Fixed and Why</h2>
+    <ul>
+      <li><code>App/telegram_bridge.py:905</code> (<code>shell=True</code>): kept at 0 git diff (11 tests enforce untouched).</li>
+      <li><code>F-010</code> (CC 446/374/344): deferred to avoid risky broad refactoring.</li>
+      <li><code>F-011</code> (310.45 MB fp32 Kokoro): owner decision (4.5x AVX-512 speedup).</li>
+      <li><code>pip-audit</code> &amp; physical hardware checks: <code>NOT TESTED</code> in headless env.</li>
+    </ul>
+  </section>
+
+  <section id="s10">
+    <h2>10. Roadmap</h2>
+    <p>1) Merge <code>fix/audit-milestones</code> → <code>master</code> &amp; restart Friday. 2) Complete <code>AUDIT/10_owner_manual_checklist.md</code>. 3) Optional future work: pronoun follow-ups, DPAPI key encryption, incremental monolith split.</p>
+  </section>
+
+  <section id="s11">
+    <h2>11. Owner Action List</h2>
+    <ul>
+      <li>[ ] Complete <code>AUDIT/10_owner_manual_checklist.md</code>.</li>
+      <li>[ ] Approve merging <code>fix/audit-milestones</code> into <code>master</code> and restarting Friday.</li>
+      <li>[ ] Decide on <code>App/telegram_bridge.py:905</code> and <code>models/kokoro/kokoro-v1.0.onnx</code>.</li>
+    </ul>
+  </section>
+
+  <section id="s12">
+    <h2>12. Appendix</h2>
+    <p>Dev tools installed in <code>.venv_audit</code>: <code>vulture</code>, <code>ruff</code>, <code>bandit</code>, <code>pip-audit</code>, <code>radon</code>, <code>pytest-cov</code>. Commits: <code>b436f4b</code>, <code>9818aaf</code>, <code>4ae5fd1</code>, <code>6d911fc</code>, <code>29d05d6</code>, <code>dacc162</code>, <code>b1b7b7d</code>. Re-run: <code>python -m pytest tests/ -q</code>.</p>
+  </section>
+</main>
+</body>
+</html>

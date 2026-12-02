@@ -1,0 +1,27 @@
+# Core system and process management
+psutil==7.2.2
+Send2Trash==2.1.0
+comtypes==1.4.13
+pywin32==311
+
+# Speech and audio processing (100% offline local Whisper)
+faster-whisper==1.2.1
+sounddevice==0.5.5
+numpy==2.2.2
+
+# Clipboard, UI, screenshots, rapid fuzzy matching, PDF text extraction and networking
+pyperclip==1.11.0
+Pillow==12.3.0
+mss==10.2.0
+rapidfuzz==3.14.6
+pypdf==6.16.1
+requests==2.34.2
+websockets==15.0.1
+
+# Optional local AI (Ollama 100% offline, zero cloud models)
+ollama==0.6.3
+
+# Local Voice Cloning & High-Speed Neural Speech Synthesis (100% offline)
+kokoro-onnx>=0.3.0
+onnxruntime>=1.20.0
+soundfile>=0.13.0

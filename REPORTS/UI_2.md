@@ -1,0 +1,25 @@
+# Milestone UI-2 Report: Eyes, Moods & State Content
+
+- **Status**: Milestone UI-2 Complete.
+- **Changes**:
+  - Implemented `AppleEyesEngine` in `App/island_style.py` with mood transitions, 3.2-5.2s blink, 1.4s listening pulse, 1.5s thinking horizontal sweep (±4px), 0.7s speaking squash (55% height, 0.12s 2nd eye offset), and done crescent.
+  - Implemented `draw_apple_state_content` per Section 5 for COMPACT (eyes + 5d green dot), LISTENING (eyes + text), THINKING (yellow eyes + text), SPEAKING (eyes + text + 4 equalizer bars), DONE (green crescents + text), ALERT (blue eyes + text), SLEEP (curved eyelids + z).
+  - Added Section 7 content swap & 450ms color fade-in after 100ms state change delay.
+  - Wired into `App/island.py` `_render` loop and `set_state`.
+- **Telegram Safety (Rule 3)**:
+  - `App/telegram_bridge.py`: strictly **0 git diff**.
+  - `App/telegram_extensions.py`: strictly **0 git diff**.
+- **Test Results (Rule 2 & Section 10)**:
+  - Tests 4, 5, 8 in `tests/test_apple_ui_milestones.py`: all **PASSED**.
+  - Full test suite: **380 / 380 passed** (100% green, 0 failed, 0 regressions) in 100.55s.
+- **Visual Acceptance Table (Section 11)**:
+  - COMPACT (180x34, r=17): match (eyes + green dot at x1+107.5).
+  - LISTENING (220x44, r=22): match (accent eyes, dual rings, "Listening").
+  - THINKING (200x44, r=22): match (yellow eyes sweeping ±4px, "Thinking").
+  - SPEAKING (300x48, r=24): match (squash eyes, reply text, 4 eq bars).
+  - DONE (190x40, r=20): match (green crescents, "Done, Sir.").
+  - ALERT (300x46, r=23): match (blue eyes, alert text).
+  - SLEEP (150x36, r=18): match (closed eyelids, subtle z).
+  - Screenshots saved to `Cache/screenshots/`.
+- **Next Step**:
+  - UI-3: Cards and input (EXPANDED prompt bar, MUSIC card, TIMER card, BATTERY card, APPROVAL restyle, Tests 6 & 7).

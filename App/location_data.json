@@ -1,0 +1,12 @@
+{
+  "latitude": 18.494096,
+  "longitude": 74.019346,
+  "accuracy": 20.0,
+  "address": "Solapur Road, Maharashtra",
+  "granted": true,
+  "is_live_tracking": true,
+  "live_expires_at": 1795176498.4494112,
+  "heading": null,
+  "updated_at": 1795147710.9264169,
+  "source": "telegram_live_location"
+}

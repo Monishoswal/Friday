@@ -1,0 +1,4 @@
+{"timestamp": 1793643842.7966564, "date": "2026-11-02 23:54:02", "action_id": "test_1", "tool_name": "run_command", "detail": "npm test", "decision": "ALLOW"}
+{"timestamp": 1793643842.8035998, "date": "2026-11-02 23:54:02", "action_id": "test_2", "tool_name": "run_command", "detail": "rm -rf /", "decision": "DENY"}
+{"timestamp": 1793644165.3767052, "date": "2026-11-02 23:59:25", "action_id": "act_1793644162956", "tool_name": "run_command", "detail": "git push --force origin main", "decision": "ALLOW"}
+{"timestamp": 1793644773.2869754, "date": "2026-11-03 00:09:33", "action_id": "act_1793644771500", "tool_name": "run_command", "detail": "git push --force origin main", "decision": "ALLOW"}

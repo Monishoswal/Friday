@@ -1,0 +1,21 @@
+# Milestone UI-1 Report: Body, Geometry & Performance
+
+- **Status**: Milestone UI-1 Complete.
+- **Changes**:
+  - Unified `BODY = "#000000"` across `App/island.py`, `App/mascot.py`, and `App/island_style.py`.
+  - Implemented Section 4 state geometry in `_update_mode_targets_apple`: COMPACT (180×34), LISTENING (220×44), THINKING/WORKING (200×44), SPEAKING (300×48), DONE (190×40), TIMER (240×60), BATTERY (260×65), EXPANDED (420×140), MUSIC (380×160), ALERT (300×46), SLEEP (150×36), MUSIC PILL (76×36), hover COMPACT (+6px -> 186×34).
+  - Gated `_render`: removed 3 cyan halos, NOTCH_INNER plate, specular line, and fake camera lens in `apple` mode; rendered pure black pill with 1px `#0F0F0F` hairline ring and dual 1px outline rings for LISTENING.
+  - Performance: Scene-signature caching in `_tick` skips `_render` when settled; idle tick rate relaxed to 200 ms.
+- **Telegram Safety (Rule 3)**:
+  - `App/telegram_bridge.py`: strictly **0 git diff**.
+  - `App/telegram_extensions.py`: strictly **0 git diff**.
+- **Test Results (Section 10 & Rule 2)**:
+  - `tests/test_apple_ui_milestones.py`: Tests 1, 2, 3, 9 all **PASSED**.
+  - Full project test suite: **377 / 377 passed** (0 failed, 0 regressions) in 150.10s.
+- **Real Measurements (Rule 7)**:
+  - Body polygon generation time: **0.0123 ms** / frame (down from 0.023 ms baseline via LRU point cache).
+  - Idle settled canvas redraws: **0 redraws/sec** (was ~12.5 redraws/sec before signature skipping).
+  - Idle tick rate: **200 ms** (was 80 ms).
+  - Current system CPU: **46.9%**, RAM: **93.9%** (13,237 MB).
+- **Next Step**:
+  - UI-2: Eyes and state content (eye moods, pulse, sweep, squash, crescents, state content per Section 5, acceptance screenshots).

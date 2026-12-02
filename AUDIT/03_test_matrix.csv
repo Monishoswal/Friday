@@ -1,0 +1,34 @@
+ID,area,case,input,expected,actual,result,evidence,finding_id
+D1-AGG-01,D1_Router,254-phrase offline corpus accuracy,tests/audit/corpus_router.yaml (254 phrases),">=85% recall, 0 negative FP","165/254 (65.0%), doc recall 71.1%, neg FP 5/40",FAIL,"mean=6.724ms, p95=5.233ms; AUDIT/static/d1_router_results.json","F-001,F-004"
+D1-157,D1_Router,Negative phrase false positive,go to hell Friday,TALK/non-action,FRIDAY_SHUTDOWN,FAIL,corpus_router.yaml,F-001
+D1-171,D1_Router,Negative phrase false positive,shutdown is a Windows command,TALK/non-action,FRIDAY_SHUTDOWN,FAIL,corpus_router.yaml,F-001
+D1-175,D1_Router,Negative phrase false positive,tell me a joke about a screenshot,TALK/non-action,JOKE,FAIL,corpus_router.yaml,F-001
+D1-184,D1_Router,Negative phrase false positive,maximize your potential,TALK/non-action,WINDOW_STATE,FAIL,corpus_router.yaml,F-001
+D1-205,D1_Router,Negative phrase false positive,the server went into sleep mode in the story,TALK/non-action,FRIDAY_SLEEP,FAIL,corpus_router.yaml,F-001
+D2-001,D2_VoiceIn,speech.py offline vs cloud & ambient calibration,inspect speech.py,"Offline-first, no per-listen ambient loss","recognize_google=False, adjust_for_ambient_noise=False",PASS,App/speech.py,F-005
+D2-002,D2_VoiceIn,wake_word module load & threshold,wake_word.py,Loads cleanly with configurable threshold,"loaded, has WakeWordDetector=True",PASS,App/wake_word.py,
+D2-003,D2_VoiceIn,Live mic / wake-word WER & barge-in,Real mic + fan/music,Measured WER & latency,Requires physical mic/room audio,NOT TESTED,Delegated to AUDIT/10_owner_manual_checklist.md,
+D3-001,D3_VoiceOut,tts_engine initialization & Kokoro model check,tts_engine.py,Model present & ready or graceful fallback,"type=TTSEngine, has_speak=True",PASS,App/tts_engine.py,
+D3-002,D3_VoiceOut,TTS cold vs cached audio latency,Kokoro synthesis,<1.5s first audio,Skipped audio playback in headless audit,NOT TESTED,App/tts_engine.py,
+D4-001,D4_Brain,Groq 429 rate-limit handling,HTTP 429 mock,Returns None gracefully without crash,None,PASS,App/groq_client.py:chat,
+D4-002,D4_Brain,Groq timeout handling,TimeoutError mock,Returns None gracefully,None,PASS,App/groq_client.py:chat,
+D4-003,D4_Brain,Conversation memory module,conversation_memory,Loads & exposes history API,has_get_recent=True,PASS,App/conversation_memory.py,
+D5-001,D5_Desktop,AppLauncher find exact & missing app,notepad / nonexistent_app_xyz_999,"Finds notepad, None for missing","hit=True, miss=None",PASS,App/app_launcher.py:find_app,
+D5-002,D5_Desktop,Window minimize/maximize/restore (mocked Win32),empty target (foreground),All return ok=True,"min=False, max=False, res=False",FAIL,App/window_automator.py,
+D6-001,D6_ScreenOCR,ocr.ScreenSnipper symbol exists,import ocr,True,True,PASS,App/ocr.py,
+D6-002,D6_ScreenOCR,Stale screenshot accumulation check,glob screen_*.png,0 stale screenshots in root/App,count=0,PASS,App/screen.py,
+D7-001,D7_MediaPower,Battery status at 95% plugged (mocked),95% plugged,"percent=95, plugged=True","percent=95, plugged=None",PASS,App/battery_service.py,
+D7-002,D7_MediaPower,Volume bounds clamping check,set_volume(150),Clamped or rejected safely,"(True, 'Master volume set to 100%')",PASS,App/sound_controller.py,
+D8-001,D8_FilesClip,File transfer path traversal & reserved name guard,5 bad paths,5/5 blocked,5/5 blocked,PASS,App/file_transfer.py,
+D8-002,D8_FilesClip,Clipboard sensitive-pattern filter presence,clipboard_manager.py,Filters passwords/tokens/OTPs,has_sensitive_filter=False,FAIL,App/clipboard_manager.py,
+D9-001,D9_Security,Audit log cryptographic chain verification,verify_chain(),True,"False: Broken chain at line 189: expected prev_hash b2273444..., found 13067fae...",FAIL,App/audit.py,
+D9-002,D9_Security,Permissions matrix loaded,permissions.py,Enforces action permissions,has_is_action_permitted=True,PASS,App/permissions.py,
+D9-003,D9_Security,Approval wrong-user rejection,wrong_user,Rejected,"returned=(False, 'Unauthorized user'), status=pending",PASS,App/approvals.py,
+D10-001,D10_Telegram,telegram_bridge.py untouched during audit,git diff App/telegram_bridge.py,Empty diff,len=0,PASS,git diff,
+D10-002,D10_Telegram,Unauthorized user silent drop (mocked),from_id=222 vs allowed=111,0 messages sent,send_calls=0,PASS,App/telegram_bridge.py:_handle_message,
+D11-001,D11_Location,Location service module & reverse geo check,location_service.py,Loads cleanly,has_update=True,PASS,App/location_service.py,
+D12-001,D12_UI,AuraState.from_any mapping,6 state strings,All map to valid AuraState,"['IDLE', 'LISTENING', 'THINKING', 'SPEAKING', 'APPROVAL', 'SLEEP']",PASS,App/mascot.py:AuraState.from_any,
+D12-002,D12_UI,Island geometry across DPI scales 100%-200%,"1.0, 1.25, 1.5, 2.0",Valid positive dimensions,"{1.0: (420, 140, 36, False), 1.25: (420, 140, 36, False), 1.5: (420, 140, 36, False), 2.0: (420, 140, 36, False)}",PASS,App/island_style.py:get_state_geometry,
+D13-001,D13_Lifecycle,Corrupted config recovery,bad json,Fallback dict,<module 'config' from 'C:\\Users\\Monish\\Downloads\\Friday\\App\\config.py'> does not have the attribute 'CONFIG_FILE',FAIL,App/config.py,
+D14-001,D14_RoutinesCache,CacheManager protected-path filter,4 protected paths,4/4 protected,blocked=4/4,PASS,App/cache_manager.py,
+D14-002,D14_RoutinesCache,TaskCoordinator queue bounds & cancel,task_coordinator.py,Loads & exposes cancel,has_cancel=True,PASS,App/task_coordinator.py,

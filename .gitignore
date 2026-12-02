@@ -1,0 +1,35 @@
+# Config & Secrets
+config.json
+app_index.json
+.env
+*.env
+
+# Databases & logs
+*.db
+*.db-shm
+*.db-wal
+task_history.json
+audit*.jsonl
+pending_prompts.jsonl
+*.log
+
+# Screenshots & images
+screen_*.png
+target_window.png
+
+# Python & pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Memory files
+memory/*.json
+user_memories.json
+conversation_memory.json
+
+# Heavy models
+models/
+*.bin
+
+# Centralized Cache & Ephemeral Storage
+Cache/

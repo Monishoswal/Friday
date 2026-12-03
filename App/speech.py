@@ -11,15 +11,43 @@ Features:
 """
 import collections
 import os
+import platform
 import queue
 import re
+import struct
 import sys
 import threading
 import time
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 import numpy as np
-import sounddevice as sd
+
+
+def _safe_import_sounddevice():
+    """Imports sounddevice, handling Windows ARM64 x64-emulation PortAudio lookup and missing-audio fallback."""
+    orig_machine = platform.machine
+    patched = False
+    try:
+        if sys.platform == "win32" and struct.calcsize("P") == 8 and orig_machine().lower() in ("arm64", "aarch64"):
+            try:
+                import _sounddevice_data
+                pa_dir = os.path.join(next(iter(_sounddevice_data.__path__)), "portaudio-binaries")
+                if os.path.exists(os.path.join(pa_dir, "libportaudio64bit.dll")) and not os.path.exists(os.path.join(pa_dir, "libportaudioarm64.dll")):
+                    platform.machine = lambda: "AMD64"
+                    patched = True
+            except Exception:
+                pass
+        import sounddevice as _sd
+        return _sd
+    except Exception as _sd_err:
+        print(f"[Speech] sounddevice unavailable (voice mic disabled): {_sd_err}")
+        return None
+    finally:
+        if patched:
+            platform.machine = orig_machine
+
+
+sd = _safe_import_sounddevice()
 
 from tts_engine import tts_engine
 from stt_engine import stt_engine
@@ -75,7 +103,7 @@ class SpeechRecognizer:
         self._continuous_on_status: Optional[Callable[[str, str], None]] = None
 
         # Audio Stream & VAD Processing
-        self._audio_stream: Optional[sd.InputStream] = None
+        self._audio_stream: Any = None
         self._stream_running = False
         self._processing_queue: queue.Queue = queue.Queue(maxsize=100)
         self._worker_thread: Optional[threading.Thread] = None
@@ -300,7 +328,7 @@ class SpeechRecognizer:
 
     def _ensure_audio_stream(self):
         """Ensures the single background sounddevice InputStream is open and running."""
-        if os.environ.get("FRIDAY_TEST_MODE") == "1":
+        if os.environ.get("FRIDAY_TEST_MODE") == "1" or sd is None:
             return
         with self._audio_thread_lock:
             if self._stream_running and self._audio_stream is not None:

@@ -20,7 +20,7 @@ from tkinter import messagebox, ttk
 # Replace this URL with your GitHub Release asset URL before sharing Friday-Setup-Web.exe
 DEFAULT_RELEASE_ZIP_URL = os.environ.get(
     "FRIDAY_RELEASE_URL",
-    "https://github.com/Monishoswal/Friday/releases/download/v2.1.1/Friday-Clean-Bundle.zip"
+    "https://github.com/Monishoswal/Friday/releases/download/v2.1.2/Friday-Clean-Bundle.zip"
 )
 INSTALL_DIR = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "Friday")
 

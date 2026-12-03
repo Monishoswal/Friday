@@ -35,7 +35,7 @@ a_friday = Analysis(
         "email_brief", "imaplib", "smtplib",
     ],
     hookspath=[],
-    runtime_hooks=[],
+    runtime_hooks=[os.path.join(SPECPATH, "rthook_sounddevice_arm64.py")],
     excludes=[],
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
@@ -50,7 +50,7 @@ a_setup = Analysis(
     datas=[(os.path.join(APP_DIR, "config.example.json"), "App")],
     hiddenimports=["config"],
     hookspath=[],
-    runtime_hooks=[],
+    runtime_hooks=[os.path.join(SPECPATH, "rthook_sounddevice_arm64.py")],
     excludes=[],
     cipher=block_cipher,
 )

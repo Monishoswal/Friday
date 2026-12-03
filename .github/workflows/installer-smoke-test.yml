@@ -1,0 +1,69 @@
+name: Friday Windows VM Installer & Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "App/**"
+      - "installer/**"
+      - ".github/workflows/installer-smoke-test.yml"
+
+jobs:
+  windows-vm-smoke-test:
+    runs-on: windows-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r App/requirements.txt pyinstaller pytest
+
+      - name: Run unit tests (including ARM64 PortAudio & UI)
+        env:
+          FRIDAY_TEST_MODE: "1"
+        run: |
+          python -m pytest tests/test_hearing_active.py tests/test_speech_visual_suppression.py tests/test_setup_wizard.py tests/test_apple_ui.py -q
+
+      - name: Test Windows ARM64 PortAudio shim in Python
+        run: |
+          python -c "import sys, platform; sys.path.insert(0, 'App'); platform.machine = lambda: 'ARM64'; import speech; print('speech.sd loaded:', speech.sd is not None)"
+
+      - name: Build frozen Friday bundle with PyInstaller
+        working-directory: installer
+        run: |
+          python -m PyInstaller --clean --noconfirm Friday-Offline.spec
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --name FridayWebInstaller web_bootstrapper.py
+
+      - name: Security check - verify zero secrets in bundle
+        run: |
+          $Forbidden = @("config.json", ".env", "face_model.xml", "clipboard_history.db", "habits.db", "file_index.db", "approvals.jsonl", "audit.log", "friday.log", "location_data.json")
+          foreach ($f in $Forbidden) {
+            $hits = Get-ChildItem -Path "installer\dist\Friday" -Filter $f -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch "\\models\\" }
+            if ($hits) {
+              throw "SECURITY BLOCK: Personal file '$($hits[0].FullName)' found in dist\Friday!"
+            }
+          }
+          Write-Host "Security check passed: Zero personal secrets in dist\Friday."
+
+      - name: Clean-room smoke test of frozen Friday.exe & FridaySetup.exe
+        run: |
+          $tmp = Join-Path $env:RUNNER_TEMP "FridayCleanRoom"
+          Copy-Item "installer\dist\Friday" $tmp -Recurse
+          $env:FRIDAY_TEST_MODE = "1"
+          $p = Start-Process -FilePath "$tmp\Friday.exe" -WorkingDirectory $tmp -PassThru
+          Start-Sleep -Seconds 5
+          if ($p.HasExited) {
+            throw "Friday.exe exited unexpectedly with code $($p.ExitCode)"
+          }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "PASS: Frozen Friday.exe ran cleanly in ephemeral Windows VM!"

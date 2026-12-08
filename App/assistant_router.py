@@ -1386,8 +1386,24 @@ class AssistantRouter:
         scroll_intent = None
         NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "couple": 2, "few": 3, "a": 1}
 
+        # Jump / scroll directly to a specific page number (e.g., "scroll down to page 90", "go to page 90")
+        m_goto_pg = re.search(
+            r"\b(?:scroll(?:\s+(?:down|up))?\s+to|go\s+to|jump\s+to|turn\s+to|skip\s+to|open)\s+page\s+(?:number\s+)?(\d+)\b"
+            r"|\bscroll\s+(?:down|up)?\s*page\s+(\d+)\b",
+            clean_prompt,
+        )
+        if m_goto_pg:
+            pg_num = int(m_goto_pg.group(1) or m_goto_pg.group(2))
+            scroll_intent = {
+                "direction": "goto",
+                "unit": "goto_page",
+                "count": max(1, pg_num),
+                "amount": max(1, pg_num),
+                "target_app": "pdf",
+            }
+
         # Boundary scrolling (top / bottom)
-        if re.search(r"\b(?:scroll\s+(?:to\s+(?:the\s+)?|all\s+the\s+way\s+to\s+(?:the\s+)?)(?:top|beginning)|go\s+to\s+(?:the\s+)?top)\b", clean_prompt):
+        elif re.search(r"\b(?:scroll\s+(?:to\s+(?:the\s+)?|all\s+the\s+way\s+to\s+(?:the\s+)?)(?:top|beginning)|go\s+to\s+(?:the\s+)?top)\b", clean_prompt):
             scroll_intent = {"direction": "top", "unit": "all", "count": 1, "amount": 0, "target_app": None}
         elif re.search(r"\b(?:scroll\s+(?:to\s+(?:the\s+)?|all\s+the\s+way\s+to\s+(?:the\s+)?)(?:bottom|end)|go\s+to\s+(?:the\s+)?bottom)\b", clean_prompt):
             scroll_intent = {"direction": "bottom", "unit": "all", "count": 1, "amount": 0, "target_app": None}
@@ -1456,6 +1472,9 @@ class AssistantRouter:
             elif d == "bottom":
                 reply = "Scrolling to the bottom for you, Sir."
                 title = "Scroll to Bottom"
+            elif u == "goto_page":
+                reply = f"Jumping to page {cnt} for you, Sir."
+                title = f"Page {cnt}"
             elif u == "page":
                 if cnt > 1:
                     reply = f"Scrolling {d} {cnt} pages for you, Sir."

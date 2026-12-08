@@ -3740,16 +3740,34 @@ class AntigravityIsland(tk.Tk):
             count = plan.get("count", 1)
             amount = plan.get("amount", 8)
             target_app = plan.get("target_app")
-            from screen_interactor import screen_interactor
-            ok, msg = screen_interactor.scroll(
-                direction=direction,
-                amount=amount,
-                unit=unit,
-                count=count,
-                target_app=target_app
-            )
             title = plan.get("title", f"Scrolled {direction.title()}")
-            self._show_reply(f"📜 {title}", msg, speak=True)
+
+            def _bg_scroll():
+                from screen_interactor import screen_interactor
+                ok, msg = screen_interactor.scroll(
+                    direction=direction,
+                    amount=amount,
+                    unit=unit,
+                    count=count,
+                    target_app=target_app,
+                )
+                try:
+                    self.after(0, lambda: self._show_reply(f"📜 {title}", msg, speak=True))
+                except Exception:
+                    pass
+
+            if unit == "goto_page" or count > 2:
+                threading.Thread(target=_bg_scroll, daemon=True, name="ScrollWorker").start()
+            else:
+                from screen_interactor import screen_interactor
+                ok, msg = screen_interactor.scroll(
+                    direction=direction,
+                    amount=amount,
+                    unit=unit,
+                    count=count,
+                    target_app=target_app,
+                )
+                self._show_reply(f"📜 {title}", msg, speak=True)
 
         elif p_type == "SCREEN_CLICK":
             target = plan.get("target", "")

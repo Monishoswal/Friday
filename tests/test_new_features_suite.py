@@ -169,3 +169,19 @@ def test_router_and_dispatcher_new_commands():
     assert "PC Health" in replies[-1]
     assert d.dispatch_remote_command("6352973948", "6352973948", "/focus night", source="telegram", on_reply=replies.append) is True
     assert "Night mode" in replies[-1]
+
+
+def test_pdf_scroll_to_page_number():
+    from assistant_router import assistant_router
+    from screen_interactor import screen_interactor
+
+    for phrase in ("Scroll down to page 90", "go to page 90", "jump to page 90"):
+        plan = assistant_router.classify_and_route(phrase)
+        assert plan["type"] == "SCREEN_SCROLL"
+        assert plan["unit"] == "goto_page"
+        assert plan["count"] == 90
+        assert plan["target_app"] == "pdf"
+
+    ok, msg = screen_interactor.scroll(direction="goto", unit="goto_page", count=90, target_app="pdf")
+    assert ok is True
+    assert "90" in msg

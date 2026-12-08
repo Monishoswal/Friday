@@ -215,7 +215,7 @@ class ScreenInteractor:
                 t_lower = target_app.lower()
                 for hwnd, title, rect in wins:
                     tl = title.lower()
-                    if t_lower in tl or (t_lower == "pdf" and (".pdf" in tl or "edge" in tl or "reader" in tl or "acrobat" in tl)):
+                    if t_lower in tl or (t_lower == "pdf" and (".pdf" in tl or "edge" in tl or "chrome" in tl or "brave" in tl or "reader" in tl or "acrobat" in tl or "foxit" in tl or "sumatra" in tl)):
                         return hwnd
 
             fg = user32.GetForegroundWindow()
@@ -308,6 +308,8 @@ class ScreenInteractor:
                 return True, "Scrolled all the way to the top, Sir."
             if d == "bottom":
                 return True, "Scrolled all the way to the bottom, Sir."
+            if unit == "goto_page":
+                return True, f"Jumped to page {max(1, count)} for you, Sir."
             if unit == "page":
                 cnt = max(1, count)
                 pg_str = "1 page" if cnt == 1 else f"{cnt} pages"
@@ -337,6 +339,48 @@ class ScreenInteractor:
                 self._send_key(VK_END)
                 user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
                 return True, "Scrolled all the way to the bottom, Sir."
+
+            # Jump directly to specific page number in open PDF / document
+            if unit == "goto_page":
+                pg = max(1, int(count))
+                win_title = ""
+                if target_hwnd:
+                    try:
+                        win_title = (win32gui.GetWindowText(target_hwnd) or "").lower()
+                    except Exception:
+                        pass
+                if any(k in win_title for k in ("acrobat", "adobe", "foxit")):
+                    # Ctrl+Shift+N opens Go To Page dialog in Adobe Acrobat / Reader & Foxit
+                    user32.keybd_event(VK_CONTROL, 0, 0, 0)
+                    user32.keybd_event(0x10, 0, 0, 0)  # VK_SHIFT
+                    self._send_key(0x4E)  # 'N'
+                    user32.keybd_event(0x10, 0, KEYEVENTF_KEYUP, 0)
+                    user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
+                    time.sleep(0.18)
+                    for ch in str(pg):
+                        self._send_key(ord(ch))
+                        time.sleep(0.02)
+                    self._send_key(0x0D)  # VK_RETURN
+                elif "sumatra" in win_title:
+                    # Ctrl+G opens Go To Page dialog in SumatraPDF
+                    user32.keybd_event(VK_CONTROL, 0, 0, 0)
+                    self._send_key(0x47)  # 'G'
+                    user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
+                    time.sleep(0.18)
+                    for ch in str(pg):
+                        self._send_key(ord(ch))
+                        time.sleep(0.02)
+                    self._send_key(0x0D)  # VK_RETURN
+                else:
+                    # Edge / Chrome / Brave / generic PDF viewer: Ctrl+Home -> (pg - 1) PageDown
+                    user32.keybd_event(VK_CONTROL, 0, 0, 0)
+                    self._send_key(VK_HOME)
+                    user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
+                    time.sleep(0.08)
+                    for _ in range(pg - 1):
+                        self._send_key(VK_NEXT)
+                        time.sleep(0.025)
+                return True, f"Jumped to page {pg} for you, Sir."
 
             # Page navigation (Edge PDF, Adobe, browsers, Word)
             if unit == "page":

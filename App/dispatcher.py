@@ -1440,21 +1440,21 @@ class CommandDispatcher:
                 self._reply(chat_id, f"⚠️ Digest error: {html.escape(str(e)[:60])}", on_reply)
             return True
 
-        # /note <text> | /notes
-        if lower == "/notes" or lower == "/note" or lower.startswith("/note "):
+        # /voicenote <text> | /voicenotes (leave /note for Quick_Notes.txt)
+        if lower == "/voicenotes" or lower == "/voicenote" or lower.startswith("/voicenote "):
             try:
                 from voice_notes import voice_notes_manager
-                if lower == "/notes" or lower == "/note":
+                if lower in ("/voicenotes", "/voicenote"):
                     self._reply(chat_id, f"📝 <pre>{html.escape(voice_notes_manager.format_notes())}</pre>", on_reply)
                 else:
                     entry = voice_notes_manager.take_note(raw.split(maxsplit=1)[1].strip())
-                    self._reply(chat_id, f"📝 Saved note <code>{entry['id']}</code>, Sir.", on_reply)
+                    self._reply(chat_id, f"📝 Saved voice note <code>{entry['id']}</code>, Sir.", on_reply)
             except Exception as e:
                 self._reply(chat_id, f"⚠️ Notes error: {html.escape(str(e)[:60])}", on_reply)
             return True
 
-        # /screen [question]
-        if lower == "/screen" or lower.startswith("/screen "):
+        # /screencontext [question] (leave /screen for Tier-1 screenshot approval)
+        if lower == "/screencontext" or lower.startswith("/screencontext "):
             try:
                 from screen_context import analyze_active_screen
                 q = raw.split(maxsplit=1)[1].strip() if " " in raw else ""
@@ -1464,11 +1464,11 @@ class CommandDispatcher:
                 self._reply(chat_id, f"⚠️ Screen context error: {html.escape(str(e)[:60])}", on_reply)
             return True
 
-        # /focus <coding|night|off>
-        if lower == "/focus" or lower.startswith("/focus "):
+        # /focus <coding|night|off> (leave bare /focus for app_awareness status)
+        if lower.startswith("/focus ") and lower.split(maxsplit=1)[1].strip() in ("coding", "night", "off", "work", "focus", "normal"):
             try:
                 from routines import activate_focus_profile
-                prof = raw.split(maxsplit=1)[1].strip() if " " in raw else "coding"
+                prof = raw.split(maxsplit=1)[1].strip()
                 _, msg_p = activate_focus_profile(prof)
                 self._reply(chat_id, f"🛡️ {html.escape(msg_p)}", on_reply)
             except Exception as e:

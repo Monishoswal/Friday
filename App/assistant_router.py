@@ -409,8 +409,8 @@ class AssistantRouter:
             except Exception as e:
                 return {"type": "MEETING_RECORDER", "icon": "🎙️", "title": "Recorder Error", "reply": f"Recorder error: {e}"}
 
-        # 0.019 Screen-Context Assistant ("What's on my screen?")
-        if re.search(r"\b(?:what'?s\s+on\s+my\s+screen|explain\s+this\s+error|draft\s+(?:a\s+)?reply\s+to\s+this)\b", lower):
+        # 0.019 Screen-Context Assistant (let SCREEN_VISION handle "what's on my screen" / "explain my screen")
+        if re.search(r"\b(?:explain\s+this\s+error|draft\s+(?:a\s+)?reply\s+to\s+this|summarize\s+(?:this|my)\s+screen)\b", lower):
             try:
                 from screen_context import analyze_active_screen
                 res = analyze_active_screen(question=raw)

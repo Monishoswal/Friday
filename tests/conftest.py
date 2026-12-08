@@ -55,13 +55,17 @@ def zero_interference_test_sandbox(monkeypatch, tmp_path):
     except ImportError:
         pass
 
-    # 4. Neutralize physical Win32 mouse & keyboard injections
+    # 4. Neutralize physical Win32 mouse, keyboard, and window-focus injections
     if sys.platform == "win32":
         try:
             u32 = ctypes.windll.user32
             monkeypatch.setattr(u32, "keybd_event", lambda *a, **kw: 0)
             monkeypatch.setattr(u32, "SetCursorPos", lambda x, y: 1)
             monkeypatch.setattr(u32, "mouse_event", lambda *a, **kw: 0)
+            monkeypatch.setattr(u32, "SetForegroundWindow", lambda *a, **kw: 1)
+            monkeypatch.setattr(u32, "ShowWindow", lambda *a, **kw: 1)
+            monkeypatch.setattr(u32, "SetWindowPos", lambda *a, **kw: 1)
+            monkeypatch.setattr(u32, "SendInput", lambda *a, **kw: 0)
         except Exception:
             pass
 
@@ -91,9 +95,30 @@ def zero_interference_test_sandbox(monkeypatch, tmp_path):
     except ImportError:
         pass
 
-    # 7. Suppress Tkinter window popups and focus stealing
+    # 7. Suppress Tkinter visible window popups, topmost, and focus stealing
     try:
         import tkinter as tk
+        orig_tk_init = tk.Tk.__init__
+        orig_top_init = tk.Toplevel.__init__
+
+        def _headless_tk_init(self, *a, **kw):
+            orig_tk_init(self, *a, **kw)
+            try:
+                self.withdraw()
+            except Exception:
+                pass
+
+        def _headless_top_init(self, *a, **kw):
+            orig_top_init(self, *a, **kw)
+            try:
+                self.withdraw()
+            except Exception:
+                pass
+
+        monkeypatch.setattr(tk.Tk, "__init__", _headless_tk_init)
+        monkeypatch.setattr(tk.Toplevel, "__init__", _headless_top_init)
+        monkeypatch.setattr(tk.Tk, "deiconify", lambda self: None)
+        monkeypatch.setattr(tk.Toplevel, "deiconify", lambda self: None)
         monkeypatch.setattr(tk.Tk, "focus_force", lambda self: None)
         monkeypatch.setattr(tk.Tk, "focus_set", lambda self: None)
         monkeypatch.setattr(tk.Tk, "lift", lambda self, *a: None)
@@ -102,5 +127,16 @@ def zero_interference_test_sandbox(monkeypatch, tmp_path):
         monkeypatch.setattr(tk.Toplevel, "lift", lambda self, *a: None)
     except Exception:
         pass
+
+    # 8. Block external browser/app launches and speaker TTS during tests
+    try:
+        import webbrowser
+        monkeypatch.setattr(webbrowser, "open", lambda *a, **kw: True)
+        monkeypatch.setattr(webbrowser, "open_new", lambda *a, **kw: True)
+        monkeypatch.setattr(webbrowser, "open_new_tab", lambda *a, **kw: True)
+    except Exception:
+        pass
+    if hasattr(os, "startfile"):
+        monkeypatch.setattr(os, "startfile", lambda *a, **kw: None)
 
     yield

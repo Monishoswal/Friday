@@ -326,6 +326,129 @@ class AssistantRouter:
                 "short_label": "Pure Aesthetic"
             }
 
+        # 0.015 Custom User Voice Shortcuts
+        try:
+            from custom_shortcuts import custom_shortcuts_manager
+            sc = custom_shortcuts_manager.match(raw)
+            if sc:
+                ok_sc, msg_sc = custom_shortcuts_manager.execute(sc)
+                return {
+                    "type": "CUSTOM_SHORTCUT",
+                    "icon": "⚡",
+                    "title": f"Shortcut: {sc.get('phrase', '')[:22]}",
+                    "reply": msg_sc,
+                    "short_label": "Shortcut",
+                }
+        except Exception:
+            pass
+
+        # 0.016 Google Calendar & Schedule
+        if re.search(r"\b(?:on\s+my\s+schedule|today'?s\s+schedule|my\s+calendar|upcoming\s+meetings)\b", lower):
+            try:
+                from google_calendar import calendar_manager
+                sched = calendar_manager.format_today_schedule()
+                return {"type": "CALENDAR_QUERY", "icon": "📅", "title": "Today's Schedule", "reply": sched, "short_label": "Schedule"}
+            except Exception as e:
+                return {"type": "CALENDAR_QUERY", "icon": "📅", "title": "Schedule", "reply": f"Calendar check failed: {e}"}
+
+        m_free = re.search(r"\bam\s+i\s+free\s+(?:at\s+)?(.+?)(?:\?|$)", lower)
+        if m_free:
+            try:
+                from google_calendar import calendar_manager
+                _, msg_f = calendar_manager.is_free_at(m_free.group(1))
+                return {"type": "CALENDAR_QUERY", "icon": "📅", "title": "Availability", "reply": msg_f, "short_label": "Calendar"}
+            except Exception as e:
+                return {"type": "CALENDAR_QUERY", "icon": "📅", "title": "Calendar", "reply": f"Calendar error: {e}"}
+
+        m_sched = re.search(r"^(?:schedule|create|add|book)\s+(?:a\s+)?(?:meeting|event|call)\s+(?:called\s+|titled\s+)?(.+?)\s+(?:at|for)\s+(.+)$", lower)
+        if m_sched:
+            try:
+                from google_calendar import calendar_manager, parse_natural_time
+                dt = parse_natural_time(m_sched.group(2))
+                if dt:
+                    _, msg_c, _ = calendar_manager.create_event(m_sched.group(1).strip(), dt)
+                    return {"type": "CALENDAR_CREATE", "icon": "📅", "title": "Event Scheduled", "reply": msg_c, "short_label": "Scheduled"}
+            except Exception:
+                pass
+
+        m_resched = re.search(r"^reschedule\s+(.+?)\s+(?:to|for)\s+(.+)$", lower)
+        if m_resched:
+            try:
+                from google_calendar import calendar_manager, parse_natural_time
+                dt = parse_natural_time(m_resched.group(2))
+                if dt:
+                    _, msg_r = calendar_manager.reschedule_event(m_resched.group(1).strip(), dt)
+                    return {"type": "CALENDAR_RESCHEDULE", "icon": "📅", "title": "Rescheduled", "reply": msg_r, "short_label": "Rescheduled"}
+            except Exception:
+                pass
+
+        # 0.017 Morning / Evening Daily Digest
+        if re.search(r"\b(?:morning|evening|daily)\s+digest\b", lower):
+            try:
+                from assistant_tools import build_daily_digest
+                period = "evening" if "evening" in lower else "morning"
+                return {"type": "DAILY_DIGEST", "icon": "☀️", "title": f"{period.title()} Digest", "reply": build_daily_digest(period), "short_label": "Daily Digest"}
+            except Exception as e:
+                return {"type": "DAILY_DIGEST", "icon": "☀️", "title": "Digest", "reply": f"Digest error: {e}"}
+
+        # 0.018 Voice Notes & Meeting Recorder
+        m_note = re.search(r"^(?:friday[, ]+)?take\s+a\s+note[: ]+(.+)$", lower)
+        if m_note:
+            try:
+                from voice_notes import voice_notes_manager
+                entry = voice_notes_manager.take_note(raw.split("note", 1)[1].lstrip(": ").strip())
+                return {"type": "VOICE_NOTE", "icon": "📝", "title": "Note Saved", "reply": f"Saved note ({entry['id']}), Sir.", "short_label": "Note Saved"}
+            except Exception as e:
+                return {"type": "VOICE_NOTE", "icon": "📝", "title": "Note Error", "reply": f"Note error: {e}"}
+
+        if re.search(r"\b(?:summarize\s+this\s+meeting|record\s+(?:a\s+)?meeting|meeting\s+recorder)\b", lower):
+            try:
+                from voice_notes import voice_notes_manager
+                voice_notes_manager.record_and_summarize_async(duration_sec=20, send_to_telegram=True)
+                return {"type": "MEETING_RECORDER", "icon": "🎙️", "title": "Recording Meeting", "reply": "Recording meeting audio now; I'll summarize the key bullets once finished, Sir.", "short_label": "Recording"}
+            except Exception as e:
+                return {"type": "MEETING_RECORDER", "icon": "🎙️", "title": "Recorder Error", "reply": f"Recorder error: {e}"}
+
+        # 0.019 Screen-Context Assistant ("What's on my screen?")
+        if re.search(r"\b(?:what'?s\s+on\s+my\s+screen|explain\s+this\s+error|draft\s+(?:a\s+)?reply\s+to\s+this)\b", lower):
+            try:
+                from screen_context import analyze_active_screen
+                res = analyze_active_screen(question=raw)
+                return {"type": "SCREEN_CONTEXT", "icon": "🖥️", "title": res.get("window") or "Screen Context", "reply": res["reply"], "short_label": "Screen AI"}
+            except Exception as e:
+                return {"type": "SCREEN_CONTEXT", "icon": "🖥️", "title": "Screen Context", "reply": f"Screen analysis error: {e}"}
+
+        # 0.01a Automated Focus Profiles ("Coding mode" / "Night mode")
+        if re.search(r"^(?:start|enable|activate|enter)?\s*(?:coding|night)\s+mode$|^exit\s+focus\s+mode$", lower):
+            try:
+                from routines import activate_focus_profile
+                prof = "off" if "exit" in lower else ("night" if "night" in lower else "coding")
+                _, msg_p = activate_focus_profile(prof)
+                return {"type": "FOCUS_PROFILE", "icon": "🛡️", "title": f"{prof.title()} Mode", "reply": msg_p, "short_label": f"{prof.title()} Mode"}
+            except Exception as e:
+                return {"type": "FOCUS_PROFILE", "icon": "🛡️", "title": "Focus Profile", "reply": f"Profile error: {e}"}
+
+        # 0.01b Multi-turn Memory Recall
+        if re.search(r"^what\s+(?:was|did)\s+(?:that|i)\s+(?:link|command|ask|say)\b|\byesterday\b.*\b(?:link|command|asked)\b", lower):
+            try:
+                from conversation_memory import memory_manager
+                return {"type": "MEMORY_RECALL", "icon": "🧠", "title": "Memory Recall", "reply": memory_manager.recall_answer(raw), "short_label": "Memory"}
+            except Exception:
+                pass
+
+        # 0.01c Auto-Updater Check
+        if re.search(r"\b(?:check\s+for\s+updates|update\s+friday)\b", lower):
+            try:
+                from auto_updater import check_for_updates
+                u = check_for_updates()
+                if u.get("update_available"):
+                    msg_u = f"Friday v{u['latest']} is available (you are on v{u['current']}): {u['url']}"
+                else:
+                    msg_u = f"Friday v{u.get('current', '2.1.2')} is up to date, Sir."
+                return {"type": "AUTO_UPDATE", "icon": "⬆️", "title": "Friday Updater", "reply": msg_u, "short_label": "Updater"}
+            except Exception:
+                pass
+
         # 0.02 Routines Trigger Pattern Match
         try:
             from routines import routine_manager

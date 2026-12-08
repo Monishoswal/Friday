@@ -202,3 +202,52 @@ def get_weather_summary(city: str = "") -> Tuple[bool, str]:
     except Exception:
         pass
     return False, "Could not fetch live weather right now, Sir."
+
+
+def build_daily_digest(period: str = "morning", city: str = "") -> str:
+    """
+    Combines unread emails, today's calendar events, overdue/pending reminders,
+    and current weather into one structured Morning or Evening Daily Digest.
+    """
+    label = "Evening" if str(period).lower().strip() == "evening" else "Morning"
+    sections: List[str] = [f"Friday {label} Daily Digest:"]
+
+    # 1. Weather
+    ok_w, weather_msg = get_weather_summary(city)
+    if ok_w:
+        sections.append(f"• Weather: {weather_msg}")
+
+    # 2. Today's Calendar
+    try:
+        from google_calendar import calendar_manager
+        cal_text = calendar_manager.format_today_schedule(include_remote=False)
+        sections.append(f"• Calendar: {cal_text.splitlines()[0]}")
+        for line in cal_text.splitlines()[1:4]:
+            sections.append(f"  {line}")
+    except Exception:
+        pass
+
+    # 3. Reminders
+    try:
+        from reminders import reminder_manager
+        active_rems = reminder_manager.list_active() if hasattr(reminder_manager, "list_active") else []
+        if active_rems:
+            sections.append(f"• Reminders: {len(active_rems)} pending")
+            for r in active_rems[:3]:
+                sections.append(f"  - {r.get('text', r.get('message', 'Reminder'))} ({r.get('due_str', '')})")
+        else:
+            sections.append("• Reminders: No pending reminders.")
+    except Exception:
+        pass
+
+    # 4. Unread Important Emails
+    try:
+        from email_brief import fetch_email_brief
+        ok_m, mail_summary = fetch_email_brief(limit=3, unread_only=True)
+        if ok_m and mail_summary:
+            first_line = mail_summary.splitlines()[0]
+            sections.append(f"• Emails: {first_line}")
+    except Exception:
+        pass
+
+    return "\n".join(sections)

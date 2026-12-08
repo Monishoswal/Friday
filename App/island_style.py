@@ -1345,3 +1345,50 @@ def draw_apple_approval_card(canvas: Any, x1: float, y1: float, x2: float, y2: f
                           outline=fade_col(TOKENS["danger"]), width=1.2, tags=("ui", "btn_deny"))
     canvas.create_text((dx1 + dx2) / 2.0, 61.0, text="✕ Deny Action",
                        fill=fade_col(TOKENS["danger"]), font=title_font, tags=("ui", "btn_deny"))
+
+
+def draw_contextual_pill_badge(
+    canvas: Any,
+    x2: float,
+    cy: float,
+    now: float,
+    spotify_playing: bool = False,
+    timer_progress: Optional[float] = None,
+    focus_profile: str = "",
+    fade_color_fn: Any = None,
+) -> None:
+    """
+    Draws subtle contextual Dynamic Island micro-indicators on the right pill edge:
+    - Animated 4-bar equalizer when Spotify/music is active
+    - Circular countdown arc when a focus timer is running
+    - Focus shield badge when Coding/Night focus profile is active
+    """
+    def _col(c: str) -> str:
+        return fade_color_fn(c) if fade_color_fn else c
+
+    rx = x2 - 20.0
+    if spotify_playing:
+        for i in range(4):
+            bx = rx - 10.0 + i * 3.5
+            bh = 4.0 + 7.0 * (0.5 + 0.5 * math.sin(now * 6.5 + i * 1.4))
+            canvas.create_rectangle(
+                bx, cy - bh / 2.0, bx + 2.0, cy + bh / 2.0,
+                fill=_col("#1DB954"), outline="", tags=("content", "ctx_eq"),
+            )
+        rx -= 16.0
+
+    if timer_progress is not None:
+        r = 6.0
+        canvas.create_oval(rx - r, cy - r, rx + r, cy + r, outline=_col("#334155"), width=1.5, tags=("content", "ctx_timer"))
+        extent = -360.0 * max(0.05, min(1.0, float(timer_progress)))
+        canvas.create_arc(
+            rx - r, cy - r, rx + r, cy + r,
+            start=90, extent=extent, style="arc",
+            outline=_col(TOKENS["timer_warning"]), width=2.0, tags=("content", "ctx_timer"),
+        )
+        rx -= 16.0
+
+    if focus_profile:
+        col = "#64D2FF" if focus_profile == "coding" else "#A78BFA"
+        pts = [rx, cy - 6.0, rx + 5.0, cy - 3.0, rx + 4.0, cy + 3.5, rx, cy + 6.5, rx - 4.0, cy + 3.5, rx - 5.0, cy - 3.0]
+        canvas.create_polygon(pts, fill=_col(col), outline="", tags=("content", "ctx_shield"))

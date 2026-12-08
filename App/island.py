@@ -1234,6 +1234,11 @@ class AntigravityIsland(tk.Tk):
                         self._last_music_check_t = now
                         self._check_auto_music_mode()
 
+        # Proactive 10-minute meeting alerts, PC health alerts, and 1x update check
+        if now - getattr(self, "_last_proactive_check_t", 0.0) > 30.0:
+            self._last_proactive_check_t = now
+            self._run_proactive_sentinels_bg()
+
     def _update_aura(self, now, dt):
         p = PROFILE.get(self.state, PROFILE[AuraState.IDLE])
         ks = 1 - math.exp(-dt * 10)
@@ -4673,6 +4678,59 @@ class AntigravityIsland(tk.Tk):
                     self._music_poll_inflight = False
 
         threading.Thread(target=_bg_poll, daemon=True, name="MusicModePoll").start()
+
+    def _run_proactive_sentinels_bg(self):
+        """Runs 10-min calendar alerts, PC health/battery alerts, and 1x auto-update check off the UI thread."""
+        if getattr(self, "_proactive_inflight", False):
+            return
+        self._proactive_inflight = True
+
+        def _worker():
+            try:
+                # 1. 10-minute meeting alerts
+                try:
+                    from google_calendar import calendar_manager
+                    for ev in calendar_manager.get_upcoming_alerts(within_minutes=10, include_remote=False):
+                        title = ev.get("title", "Meeting")
+                        mins = ev.get("minutes_until", 10)
+                        msg = f"'{title}' starts in {mins} min, Sir."
+                        try:
+                            self.after(0, lambda m=msg: self._show_reply("📅 Upcoming Meeting", m, speak=True))
+                        except Exception:
+                            pass
+                except Exception:
+                    pass
+
+                # 2. PC Health & Battery alerts -> Telegram
+                try:
+                    from health_monitor import health_monitor
+                    alerts = health_monitor.check_health()
+                    if alerts and telegram_bridge and getattr(telegram_bridge, "is_running", False):
+                        uid = getattr(telegram_bridge, "allowed_user_id", "")
+                        if uid:
+                            for a in alerts:
+                                telegram_bridge.send_message(uid, f"⚠️ <b>PC Health Alert:</b> {a}", parse_mode="HTML")
+                except Exception:
+                    pass
+
+                # 3. 1x Auto-updater check per session
+                if not getattr(self, "_update_checked_once", False):
+                    self._update_checked_once = True
+                    try:
+                        from auto_updater import check_for_updates
+                        u = check_for_updates()
+                        if u.get("update_available"):
+                            msg = f"Friday v{u['latest']} is available (say 'update Friday' to install)."
+                            try:
+                                self.after(0, lambda m=msg: self._show_reply("⬆️ Update Ready", m, speak=False))
+                            except Exception:
+                                pass
+                    except Exception:
+                        pass
+            finally:
+                self._proactive_inflight = False
+
+        threading.Thread(target=_worker, daemon=True, name="ProactiveSentinels").start()
 
     def _apply_auto_music_mode(self, raw_track):
         """Applies detected track state on the Tkinter UI thread."""

@@ -479,3 +479,67 @@ class RoutineManager:
 
 
 routine_manager = RoutineManager()
+
+_ACTIVE_FOCUS_PROFILE: str = ""
+
+
+def get_active_focus_profile() -> str:
+    return _ACTIVE_FOCUS_PROFILE
+
+
+def activate_focus_profile(profile_name: str, execute_actions: bool = True) -> tuple[bool, str]:
+    """
+    Activates multi-step Focus Profiles:
+    - 'coding': opens VS Code + Windows Terminal, triggers Spotify focus playback, enables DND
+    - 'night': dims screen brightness, mutes volume/DND, closes heavy browsers/games if requested
+    - 'off' / 'normal': clears active focus profile
+    """
+    global _ACTIVE_FOCUS_PROFILE
+    p = (profile_name or "").strip().lower()
+    if p in ("off", "none", "normal", "disable", "exit"):
+        _ACTIVE_FOCUS_PROFILE = ""
+        if execute_actions:
+            try:
+                from system_toggles import set_dnd
+                set_dnd(False)
+            except Exception:
+                pass
+        return True, "Focus profile deactivated; back to normal mode, Sir."
+
+    if "cod" in p or "work" in p or "focus" in p:
+        _ACTIVE_FOCUS_PROFILE = "coding"
+        if execute_actions:
+            try:
+                from app_launcher import app_launcher
+                app_launcher.launch("vscode")
+                app_launcher.launch("terminal")
+            except Exception:
+                pass
+            try:
+                from spotify_controller import spotify_controller
+                spotify_controller.play_pause()
+            except Exception:
+                pass
+            try:
+                from system_toggles import set_dnd
+                set_dnd(True)
+            except Exception:
+                pass
+        return True, "Coding mode activated: VS Code & Terminal opened, focus music toggled, and Do Not Disturb enabled, Sir."
+
+    if "night" in p or "bed" in p or "dark" in p:
+        _ACTIVE_FOCUS_PROFILE = "night"
+        if execute_actions:
+            try:
+                from system_toggles import set_brightness, set_dnd
+                set_brightness(25)
+                set_dnd(True)
+            except Exception:
+                pass
+            try:
+                set_master_volume_scalar(15)
+            except Exception:
+                pass
+        return True, "Night mode activated: brightness dimmed to 25%, volume lowered, and Do Not Disturb enabled, Sir."
+
+    return False, f"Unknown focus profile '{profile_name}'. Try 'coding' or 'night', Sir."

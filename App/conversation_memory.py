@@ -132,6 +132,39 @@ class ConversationMemory:
     def get_recent_history(self, limit: int = 6) -> List[Dict[str, Any]]:
         return self.turns[-limit:]
 
+    def search_turns(self, query: str, days: int = 7, limit: int = 5) -> List[Dict[str, Any]]:
+        """Searches timestamped conversation history for matching links, commands, or topics."""
+        q_words = [
+            w for w in re.findall(r"[a-z0-9_./:-]+", (query or "").lower())
+            if w not in {"what", "was", "that", "the", "about", "yesterday", "earlier", "asked", "you", "link", "command", "did", "say", "tell"}
+        ]
+        cutoff = time.time() - max(1, int(days)) * 86400.0
+        scored: List[tuple[int, Dict[str, Any]]] = []
+        wants_link = "link" in (query or "").lower() or "url" in (query or "").lower()
+        for t in reversed(self.turns):
+            ts = float(t.get("timestamp", 0.0) or 0.0)
+            if ts < cutoff:
+                continue
+            txt = str(t.get("text", ""))
+            low = txt.lower()
+            score = sum(2 for w in q_words if w in low)
+            if wants_link and ("http://" in low or "https://" in low):
+                score += 3
+            if score > 0 or not q_words:
+                scored.append((score, t))
+        scored.sort(key=lambda item: (item[0], float(item[1].get("timestamp", 0.0) or 0.0)), reverse=True)
+        return [item[1] for item in scored[:max(1, int(limit))]]
+
+    def recall_answer(self, query: str, days: int = 7) -> str:
+        matches = self.search_turns(query, days=days, limit=3)
+        if not matches:
+            return "I couldn't find anything matching that in our recent conversation history, Sir."
+        lines = ["Here is what I found from our recent conversations:"]
+        for m in matches:
+            role = "You" if m.get("role") == "user" else "Friday"
+            lines.append(f"- {role}: {str(m.get('text', ''))[:140]}")
+        return "\n".join(lines)
+
     def is_enabled(self) -> bool:
         now = time.time()
         if hasattr(self, "_cached_enabled") and hasattr(self, "_cached_enabled_time"):

@@ -1406,6 +1406,132 @@ class CommandDispatcher:
                 self._reply(chat_id, "✨ <b>Friday is active and listening, Sir.</b>", on_reply)
             return True
 
+        # /schedule [free <time> | add <title> at <time>]
+        if lower == "/schedule" or lower.startswith("/schedule "):
+            arg = raw.split(maxsplit=1)[1].strip() if " " in raw else ""
+            try:
+                from google_calendar import calendar_manager, parse_natural_time
+                if arg.lower().startswith("free "):
+                    _, msg_f = calendar_manager.is_free_at(arg[5:].strip())
+                    self._reply(chat_id, f"📅 {html.escape(msg_f)}", on_reply)
+                elif arg.lower().startswith("add ") and " at " in arg.lower():
+                    body = arg[4:].strip()
+                    idx = body.lower().rfind(" at ")
+                    title_part, time_part = body[:idx].strip(), body[idx + 4:].strip()
+                    dt = parse_natural_time(time_part)
+                    if dt:
+                        _, msg_c, _ = calendar_manager.create_event(title_part, dt)
+                        self._reply(chat_id, f"📅 {html.escape(msg_c)}", on_reply)
+                    else:
+                        self._reply(chat_id, "⚠️ Could not parse time. Example: <code>/schedule add Sync at 4 PM</code>", on_reply)
+                else:
+                    self._reply(chat_id, f"📅 <pre>{html.escape(calendar_manager.format_today_schedule())}</pre>", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Calendar error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /digest [morning|evening]
+        if lower == "/digest" or lower.startswith("/digest "):
+            try:
+                from assistant_tools import build_daily_digest
+                period = "evening" if "evening" in lower else "morning"
+                self._reply(chat_id, f"☀️ <pre>{html.escape(build_daily_digest(period))}</pre>", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Digest error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /note <text> | /notes
+        if lower == "/notes" or lower == "/note" or lower.startswith("/note "):
+            try:
+                from voice_notes import voice_notes_manager
+                if lower == "/notes" or lower == "/note":
+                    self._reply(chat_id, f"📝 <pre>{html.escape(voice_notes_manager.format_notes())}</pre>", on_reply)
+                else:
+                    entry = voice_notes_manager.take_note(raw.split(maxsplit=1)[1].strip())
+                    self._reply(chat_id, f"📝 Saved note <code>{entry['id']}</code>, Sir.", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Notes error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /screen [question]
+        if lower == "/screen" or lower.startswith("/screen "):
+            try:
+                from screen_context import analyze_active_screen
+                q = raw.split(maxsplit=1)[1].strip() if " " in raw else ""
+                res = analyze_active_screen(question=q)
+                self._reply(chat_id, f"🖥️ <b>{html.escape(res.get('window') or 'Screen Context')}</b>\n\n{html.escape(res['reply'])}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Screen context error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /focus <coding|night|off>
+        if lower == "/focus" or lower.startswith("/focus "):
+            try:
+                from routines import activate_focus_profile
+                prof = raw.split(maxsplit=1)[1].strip() if " " in raw else "coding"
+                _, msg_p = activate_focus_profile(prof)
+                self._reply(chat_id, f"🛡️ {html.escape(msg_p)}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Focus error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /wol [MAC]
+        if lower == "/wol" or lower.startswith("/wol "):
+            try:
+                from wol_helper import send_magic_packet
+                mac = raw.split(maxsplit=1)[1].strip() if " " in raw else ""
+                _, msg_w = send_magic_packet(mac)
+                self._reply(chat_id, f"⚡ {html.escape(msg_w)}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ WoL error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /drop <url_or_path>
+        if lower.startswith("/drop "):
+            try:
+                from phone_drop import handle_phone_drop
+                _, msg_d, _ = handle_phone_drop(raw.split(maxsplit=1)[1].strip())
+                self._reply(chat_id, f"📥 {html.escape(msg_d)}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Drop error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /health
+        if lower == "/health":
+            try:
+                import psutil
+                cpu = psutil.cpu_percent(interval=0.1)
+                ram = psutil.virtual_memory().percent
+                bat = psutil.sensors_battery()
+                b_str = f"{int(bat.percent)}% ({'AC' if bat.power_plugged else 'Battery'})" if bat else "Desktop/AC"
+                self._reply(chat_id, f"💓 <b>PC Health:</b> CPU {cpu:.0f}% | RAM {ram:.0f}% | Power: {b_str}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Health error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /recall <query>
+        if lower.startswith("/recall "):
+            try:
+                from conversation_memory import memory_manager
+                ans = memory_manager.recall_answer(raw.split(maxsplit=1)[1].strip())
+                self._reply(chat_id, f"🧠 {html.escape(ans)}", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Recall error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
+        # /update
+        if lower == "/update":
+            try:
+                from auto_updater import check_for_updates
+                u = check_for_updates()
+                if u.get("update_available"):
+                    self._reply(chat_id, f"⬆️ <b>Update Available:</b> v{u['latest']} (current v{u['current']})\n{u['url']}", on_reply)
+                else:
+                    self._reply(chat_id, f"✅ Friday v{u.get('current', '2.1.2')} is up to date, Sir.", on_reply)
+            except Exception as e:
+                self._reply(chat_id, f"⚠️ Update check error: {html.escape(str(e)[:60])}", on_reply)
+            return True
+
         # /do <name> (Palette execution, tier of target action)
         if lower == "/do" or lower.startswith("/do "):
             parts = raw.split(maxsplit=1)

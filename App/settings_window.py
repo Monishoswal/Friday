@@ -635,6 +635,15 @@ class SettingsWindow:
         )
         self.btn_reset.pack(side="left")
 
+        # Custom Voice Commands Manager button
+        self.btn_custom_cmds = tk.Button(
+            self.action_bar, text="⚡ Custom Commands", font=("Segoe UI Semibold", 8),
+            bg=THEME["btn_secondary"], fg=THEME["accent_blue"], activebackground=THEME["btn_secondary_hover"],
+            activeforeground="#FFFFFF", relief="flat", bd=0, padx=14, pady=7, cursor="hand2",
+            command=self._open_custom_commands
+        )
+        self.btn_custom_cmds.pack(side="left", padx=(8, 0))
+
         # Toast status message (soft pill banner)
         self.toast_frame = tk.Frame(self.action_bar, bg=THEME["bg_main"])
         self.toast_frame.pack(side="left", padx=16)
@@ -1761,6 +1770,13 @@ class SettingsWindow:
                 startup.disable_startup()
         except Exception as e:
             print(f"[Settings] Startup toggle error: {e}")
+
+    def _open_custom_commands(self):
+        try:
+            from custom_shortcuts import open_shortcuts_manager
+            open_shortcuts_manager(self.window)
+        except Exception as e:
+            print(f"[Settings] Custom commands error: {e}")
 
     # ---------------- Save & Apply ----------------
     def _save_changes(self):

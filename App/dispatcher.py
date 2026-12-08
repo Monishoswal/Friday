@@ -1356,22 +1356,54 @@ class CommandDispatcher:
             self._reply(chat_id, f"📋 <b>Clipboard Auto-Sync:</b> {st}\nUse <code>/clipsync on</code> or <code>/clipsync off</code>.", on_reply)
             return True
 
-        # /wake [on|off]
-        if lower.startswith("/wake"):
+        # /wake [on|off] or wake / /wake up / wake up friday
+        if lower.startswith("/wake") or lower in (
+            "wake", "wake up", "wakeup", "/wakeup",
+            "wake friday", "wake up friday", "friday wake", "friday wake up",
+            "hey friday wake up", "friday wakeup",
+        ):
             parts = lower.split()
-            from wake_word import wake_word
-            if len(parts) > 1:
+            if lower.startswith("/wake") and len(parts) > 1 and parts[1] in ("on", "enable", "true", "off", "disable", "false"):
+                from wake_word import wake_word
                 sub = parts[1]
                 if sub in ("on", "enable", "true"):
                     wake_word.set_enabled(True)
                     self._reply(chat_id, "🎙️ <b>Wake Word Detection Enabled, Sir:</b> Listening for 'Hey Jarvis'.", on_reply)
                     return True
-                elif sub in ("off", "disable", "false"):
-                    wake_word.set_enabled(False)
-                    self._reply(chat_id, "🎙️ <b>Wake Word Detection Disabled, Sir.</b>", on_reply)
-                    return True
-            st = "Enabled" if wake_word.is_enabled() else "Disabled"
-            self._reply(chat_id, f"🎙️ <b>Wake Word Detection:</b> {st}\nUse <code>/wake on</code> or <code>/wake off</code>.", on_reply)
+                wake_word.set_enabled(False)
+                self._reply(chat_id, "🎙️ <b>Wake Word Detection Disabled, Sir.</b>", on_reply)
+                return True
+
+            dur = (time.perf_counter() - t0) * 1000
+            audit_logger.log_entry(user_id=user_id_str, source=source, command="/wake", args=raw, tier=TIER_0, approval="none", result="ok", duration_ms=dur)
+            if self.island_app:
+                app = self.island_app
+                def _wake_ui():
+                    try:
+                        app.is_manually_hidden = False
+                        app.is_game_hidden = False
+                        if hasattr(app, "_update_visibility"):
+                            app._update_visibility()
+                        if hasattr(app, "deiconify"):
+                            app.deiconify()
+                        if hasattr(app, "lift"):
+                            app.lift()
+                        if hasattr(app, "wake_up"):
+                            app.wake_up("Online and ready, Sir.")
+                        elif hasattr(app, "_set_idle"):
+                            app.is_sleeping = False
+                            app._set_idle()
+                    except Exception as wake_err:
+                        print(f"[Dispatcher] Wake UI error: {wake_err}")
+                if hasattr(app, "after"):
+                    app.after(0, _wake_ui)
+                elif hasattr(app, "run_on_ui"):
+                    app.run_on_ui(_wake_ui)
+                else:
+                    _wake_ui()
+                self._reply(chat_id, "✨ <b>Friday is Awake & Online!</b>\n\nRestored from sleep mode and ready for your commands, Sir.", on_reply)
+            else:
+                self._reply(chat_id, "✨ <b>Friday is active and listening, Sir.</b>", on_reply)
             return True
 
         # /do <name> (Palette execution, tier of target action)

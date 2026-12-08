@@ -265,10 +265,12 @@ class FridaySentinel:
             lower in (
                 "/start", "/launch friday", "launch friday", "start friday", "open friday",
                 "summon friday", "show friday", "/show", "/summon", "summon",
-                "/open friday", "/start friday"
+                "/open friday", "/start friday",
+                "/wake", "/wake up", "/wakeup", "wake", "wake up", "wakeup",
+                "wake friday", "wake up friday", "friday wake", "friday wake up",
             )
             or lower in ("✨ summon friday", "✨ summon friday island", "✨ start friday desktop")
-            or (lower.startswith(("/launch ", "launch ", "/open ", "open ", "/start ", "start ", "/summon ", "summon "))
+            or (lower.startswith(("/launch ", "launch ", "/open ", "open ", "/start ", "start ", "/summon ", "summon ", "/wake ", "wake "))
                 and any(t in lower for t in ("friday", "island", "notch")))
         )
         if is_friday_summon:

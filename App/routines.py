@@ -1,4 +1,9 @@
+import os
+
+
 def set_master_volume_scalar(level_percent: int) -> bool:
+    if os.environ.get("FRIDAY_TEST_MODE") == "1":
+        return True
     try:
         from ctypes import cast, POINTER, c_long, c_float, c_int
         from ctypes import wintypes
@@ -495,6 +500,8 @@ def activate_focus_profile(profile_name: str, execute_actions: bool = True) -> t
     - 'off' / 'normal': clears active focus profile
     """
     global _ACTIVE_FOCUS_PROFILE
+    if os.environ.get("FRIDAY_TEST_MODE") == "1":
+        execute_actions = False
     p = (profile_name or "").strip().lower()
     if p in ("off", "none", "normal", "disable", "exit"):
         _ACTIVE_FOCUS_PROFILE = ""

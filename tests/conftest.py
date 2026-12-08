@@ -139,4 +139,11 @@ def zero_interference_test_sandbox(monkeypatch, tmp_path):
     if hasattr(os, "startfile"):
         monkeypatch.setattr(os, "startfile", lambda *a, **kw: None)
 
+    # 9. Block hardware volume & focus-profile OS toggles during tests
+    try:
+        import routines
+        monkeypatch.setattr(routines, "set_master_volume_scalar", lambda *a, **kw: True)
+    except Exception:
+        pass
+
     yield

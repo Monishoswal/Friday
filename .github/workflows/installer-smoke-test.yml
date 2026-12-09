@@ -28,11 +28,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r App/requirements.txt pyinstaller pytest
 
-      - name: Run unit tests (ARM64 PortAudio, speech, setup wizard)
+      - name: Run full repository test suite on clean VM
         env:
           FRIDAY_TEST_MODE: "1"
         run: |
-          python -m pytest tests/test_hearing_active.py tests/test_speech_visual_suppression.py tests/test_setup_wizard.py -q
+          python -m pytest tests/ -q --tb=short
 
       - name: Test Windows ARM64 PortAudio shim in Python
         run: |

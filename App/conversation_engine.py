@@ -207,7 +207,7 @@ class ConversationEngine:
             if re.search(r"\b(?:i(?:'m| am) (?:so )?(?:lazy|tired|procrastinating|bored of work|not working)|do my work|do my job)\b", p):
                 procrastinate_replies = [
                     "Groundbreaking confession, Sir. Let me guess: tomorrow is when the magic finally happens?",
-                    "You have 32 gigs of RAM, dual monitors, and zero excuses today, BruceB. Lock in.",
+                    "You have a whole laptop ready and zero excuses today, BruceB. Lock in.",
                     "I run on nanoseconds and zero coffee. You’ve been staring at the same window for twenty minutes. Who's the real machine here?",
                     "I'd do your job for you, Boss, but then whose name goes on the paycheck?",
                     "You've had those same three Chrome tabs open since yesterday. Should I close them or are you still emotionally attached?"
@@ -546,9 +546,7 @@ class ConversationEngine:
             return {"type": "SAVAGE", "icon": "🔥", "title": "Friday: Savage", "reply": self._pick(savage_fallbacks)}
 
         if any(w in p.split() for w in ("kya", "kaise", "namaste", "yaar", "bhai", "batao", "theek")):
-            if any(k in p for k in ("kya haal", "kaise ho", "kaisi ho", "how are you")):
-                return {"type": "TALK", "icon": "✨", "title": "Friday", "reply": "Main ekdum mast hoon Sir! Aap batao, aaj kya kaam karna hai?"}
-            return {"type": "TALK", "icon": "✨", "title": "Friday", "reply": "Haan bilkul Sir, main sun rahi hoon. Batao kya karna hai?"}
+            return self.get_hinglish_fallback(p)
 
         recent = conversation_memory.get_recent_history(limit=4)
         facts = conversation_memory.get_all_facts()
@@ -605,5 +603,56 @@ class ConversationEngine:
             "title": "Friday: At Your Service",
             "reply": self._pick(fallbacks)
         }
+
+    def get_hinglish_fallback(self, clean_prompt: str, gender: str = "female") -> Dict[str, Any]:
+        """Natural Roman Hinglish canned replies for offline/fast conversational fallback."""
+        from hinglish_replies import genderize_hinglish
+        p = (clean_prompt or "").lower()
+
+        if any(k in p for k in ("joke", "chutkula", "hasao", "funny")):
+            jokes = [
+                "Ek developer ne coffee peena chhod diya, kyunki uske code mein already bohot Java tha!",
+                "Mera laptop itna slow hai ki loading screen dekh ke lagta hai meditation chal rahi hai.",
+                "Bug fix karne ke baad jab code bina error ke chale, toh sabse pehle dar lagta hai ki kuch miss toh nahi hua!",
+                "Wi-Fi jab band hota hai toh insaan ko apne ghar walon se baat karni padti hai, bohot khatarnak situation hai Sir.",
+            ]
+            return {"type": "JOKE", "icon": "😂", "title": "Friday: Joke", "reply": genderize_hinglish(self._pick(jokes), gender)}
+
+        if any(k in p for k in ("neend", "thak", "tired", "bore", "break")):
+            fatigue = [
+                "Thoda break le lo, Sir, paani piyo aur paanch minute rest kar lo. Main yahin hoon.",
+                "Lagatar kaam karne se dimaag thak jata hai, BruceB. Paanch minute stretch kar lo.",
+                "Aaram zaroori hai, Sir. Thoda relax karo, phir milke niptate hain.",
+            ]
+            return {"type": "TALK", "icon": "☕", "title": "Friday: Take Care", "reply": genderize_hinglish(self._pick(fatigue), gender)}
+
+        if any(k in p for k in ("kya haal", "kaise ho", "kaisi ho", "how are you", "sab badhiya")):
+            small_talk = [
+                "Main ekdum mast hoon, Sir! Aap batao, aaj kya kaam karna hai?",
+                "Ekdum mast chal raha hai, BruceB! Bataiye kya madad karun?",
+                "Mast hoon, Sir! Aaj ka kya plan hai?",
+            ]
+            return {"type": "TALK", "icon": "✨", "title": "Friday", "reply": genderize_hinglish(self._pick(small_talk), gender)}
+
+        if self.active_persona == "flirting":
+            flirt_hi = [
+                "Sir, aapke screen pe rehna hi mera favorite kaam hai. Bolo kya karun?",
+                "Itna smartly kaam karte ho aap, BruceB, mera processor bhi impress ho jata hai.",
+            ]
+            return {"type": "FLIRT", "icon": "💖", "title": "Friday: Flirt", "reply": genderize_hinglish(self._pick(flirt_hi), gender)}
+
+        if self.active_persona == "savage":
+            savage_hi = [
+                "Sir, aapke browser tabs dekh ke lagta hai aapne aaj bhi focus mode on nahi kiya.",
+                "Main toh ready hoon, BruceB, bas aap procrastination band kar do!",
+            ]
+            return {"type": "SAVAGE", "icon": "🔥", "title": "Friday: Savage", "reply": genderize_hinglish(self._pick(savage_hi), gender)}
+
+        general_hi = [
+            "Haan bilkul Sir, main sun rahi hoon. Batao kya karna hai?",
+            "Main yahin hoon, BruceB! Bolo kya kaam hai?",
+            "Samajh gayi, Sir. Aage bataiye kya karna hai?",
+        ]
+        return {"type": "TALK", "icon": "✨", "title": "Friday", "reply": genderize_hinglish(self._pick(general_hi), gender)}
 
 conversation_engine = ConversationEngine()

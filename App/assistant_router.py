@@ -35,6 +35,8 @@ from hinglish_intent_mapper import (
     map_hinglish_intent_with_llm,
     intent_payload_to_canonical,
 )
+from hinglish_replies import choose_reply_language, localize_plan_reply
+from config import load_config
 
 class AssistantRouter:
     def __init__(self):
@@ -369,10 +371,14 @@ class AssistantRouter:
                     }
 
                 canon = str(norm.get("canonical_en") or "")
+                cfg = load_config()
+                reply_lang = choose_reply_language(norm["lang"], cfg.get("language_mode", "auto"))
+                gender = str(cfg.get("friday_gender", "female"))
                 if canon and canon not in ("chat", "none", "context_followup"):
                     plan = self._route_internal(canon, _skip_hg=True)
                     if isinstance(plan, dict):
                         plan["_hg_meta"] = norm
+                        localize_plan_reply(plan, reply_lang, gender=gender)
                     return plan
 
                 if canon == "chat" and float(norm.get("confidence", 0.0)) < 0.7:

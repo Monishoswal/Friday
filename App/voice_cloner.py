@@ -392,7 +392,7 @@ class VoiceCloner:
 
         threading.Thread(target=_bg_worker, daemon=True, name="VoiceClonerWarmup").start()
 
-    def synthesize(self, text: str) -> Optional[Tuple[np.ndarray, int]]:
+    def synthesize(self, text: str, lang_override: Optional[str] = None, voice_override: Optional[str] = None) -> Optional[Tuple[np.ndarray, int]]:
         """
         Synthesizes text into (samples, sample_rate) using the cloned voice.
         Checks disk cache first for zero-latency playback on common phrases.
@@ -417,8 +417,8 @@ class VoiceCloner:
 
         profile = self.get_active_profile()
         speed = float(profile.get("speech_rate", 1.20))
-        lang = str(profile.get("voice_accent", "en-us"))
-        voice_vec = self.get_voice_vector()
+        lang = lang_override or str(profile.get("voice_accent", "en-us"))
+        voice_vec = voice_override or self.get_voice_vector()
 
         try:
             samples, sr = engine.create(
@@ -472,7 +472,7 @@ class VoiceCloner:
             chunks.append(" ".join(curr))
         return chunks
 
-    def speak(self, text: str, stop_requested_fn=None, on_start=None, on_done=None) -> bool:
+    def speak(self, text: str, stop_requested_fn=None, on_start=None, on_done=None, lang_override: Optional[str] = None, voice_override: Optional[str] = None) -> bool:
         """
         Plays speech through sounddevice.
         - For single or multi-sentence statements (<= 300 chars), synthesizes continuously
@@ -507,7 +507,7 @@ class VoiceCloner:
             if len(chunks) == 1:
                 if is_stopped():
                     return False
-                res = self.synthesize(chunks[0])
+                res = self.synthesize(chunks[0], lang_override=lang_override, voice_override=voice_override)
                 if res is None or is_stopped():
                     return False
                 samples, sr = res

@@ -20,4 +20,4 @@ def test_respell_hinglish_for_tts():
 
 
 def test_default_config_has_tts_hinglish_mode():
-    assert DEFAULT_CONFIG.get("tts_hinglish_mode") == "respell"
+    assert DEFAULT_CONFIG.get("tts_hinglish_mode") == "hindi_voice"

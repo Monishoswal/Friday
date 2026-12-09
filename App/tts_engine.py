@@ -197,12 +197,18 @@ class TTSEngine:
                 if not self._stop_requested:
                     try:
                         tts_text = clean
+                        lang_ov = None
+                        voice_ov = None
                         try:
                             from config import load_config
                             from lang_detect import detect_language
                             from hinglish_lexicon import respell_hinglish_for_tts
-                            if load_config().get("tts_hinglish_mode", "respell") == "respell":
-                                if detect_language(clean).get("lang") != "en":
+                            if detect_language(clean).get("lang") != "en":
+                                mode = load_config().get("tts_hinglish_mode", "hindi_voice")
+                                if mode == "hindi_voice":
+                                    lang_ov = "hi"
+                                    voice_ov = "hf_alpha"
+                                elif mode == "respell":
                                     tts_text = respell_hinglish_for_tts(clean)
                         except Exception:
                             tts_text = clean
@@ -210,7 +216,9 @@ class TTSEngine:
                             tts_text,
                             stop_requested_fn=lambda: self._stop_requested,
                             on_start=on_start,
-                            on_done=None
+                            on_done=None,
+                            lang_override=lang_ov,
+                            voice_override=voice_ov,
                         )
                     except Exception as e:
                         print(f"[TTS] Voice cloner error: {e}")

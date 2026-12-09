@@ -85,7 +85,7 @@ DEFAULT_CONFIG = {
     "hinglish_hindi_ratio": 0.4,
     "stt_language_hint": "auto",
     "stt_model_hinglish": "base",
-    "tts_hinglish_mode": "respell",
+    "tts_hinglish_mode": "hindi_voice",
     "telegram_language": "en",
     "wake_word_enabled": False,
     "wake_word_model": "",

@@ -36,6 +36,7 @@ from hinglish_intent_mapper import (
     intent_payload_to_canonical,
 )
 from hinglish_replies import choose_reply_language, localize_plan_reply
+from hinglish_persona import HINGLISH_SYSTEM_PROMPT, sanitize_hinglish_reply
 from config import load_config, set_config_val
 
 class AssistantRouter:
@@ -441,6 +442,29 @@ class AssistantRouter:
                             "short_label": "Phir Se Bolo?",
                             "_hg_meta": norm,
                         }
+
+                # Open conversation in Hinglish: use Hinglish persona (Groq) or Hinglish fallback
+                if reply_lang == "hinglish":
+                    try:
+                        from groq_client import groq_client
+                        if groq_client.is_enabled():
+                            hg_prompt = f"{HINGLISH_SYSTEM_PROMPT}\nUser: {raw}"
+                            groq_reply = groq_client.chat(hg_prompt, persona="default")
+                            if groq_reply:
+                                return {
+                                    "type": "TALK",
+                                    "icon": "✨",
+                                    "title": "Friday",
+                                    "reply": sanitize_hinglish_reply(groq_reply, gender=gender),
+                                    "short_label": "Friday AI",
+                                    "_hg_meta": norm,
+                                }
+                    except Exception:
+                        pass
+                    fb = conversation_engine.get_hinglish_fallback(clean_prompt, gender=gender)
+                    if isinstance(fb, dict):
+                        fb["_hg_meta"] = norm
+                    return fb
 
         # 0. Conversational Greetings & Check-ins
         if re.search(r"^(?:hi|hello|hey|good morning|good afternoon|good evening|howdy|what'?s up|yo|friday)(?:\s+(?:friday|there|bruceb))?$", clean_prompt) or re.search(r"^(?:hi|hello|hey|good morning|good afternoon|good evening|howdy|what'?s up|yo|friday)(?:\s+(?:friday|there|bruceb))?$", lower):

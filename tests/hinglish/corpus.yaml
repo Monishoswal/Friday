@@ -1,0 +1,3960 @@
+- id: core_001
+  text: friday chrome kholo
+  lang: hinglish
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_002
+  text: friday notepad khol do aur usme hello likho
+  lang: hinglish
+  canonical_en: open notepad and type hello
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_003
+  text: volume thoda kam karo
+  lang: hinglish
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_004
+  text: volume pachaas kar do
+  lang: hinglish
+  canonical_en: set volume to 50
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_005
+  text: music chala do
+  lang: hinglish
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_006
+  text: gaana band karo
+  lang: hinglish
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_007
+  text: agla gaana lagao
+  lang: hinglish
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_008
+  text: 5 minute ka timer lagao
+  lang: hinglish
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_009
+  text: paanch minute baad bata dena
+  lang: hinglish
+  canonical_en: set a reminder in 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_010
+  text: screenshot le lo
+  lang: hinglish
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_011
+  text: screen padh ke batao
+  lang: hinglish
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_012
+  text: battery kitni bachi hai
+  lang: hinglish
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_013
+  text: mera location kya hai
+  lang: hinglish
+  canonical_en: where am I
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_014
+  text: file dhundo assignment wali
+  lang: hinglish
+  canonical_en: find file assignment
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_015
+  text: isko band kar do
+  lang: hinglish
+  canonical_en: close it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_016
+  text: wapas khol do
+  lang: hinglish
+  canonical_en: reopen it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_017
+  text: dobara karo
+  lang: hinglish
+  canonical_en: do it again
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_018
+  text: ye nahi, doosra wala
+  lang: hinglish
+  canonical_en: the other one
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_019
+  text: bhai chrome khol de
+  lang: hinglish
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_020
+  text: yaar volume kam kr
+  lang: hinglish
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_021
+  text: music chlao
+  lang: hinglish
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_022
+  text: arre zara awaaz badha do
+  lang: hinglish
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: owner
+- id: core_023
+  text: chrome kholo
+  lang: hinglish
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_024
+  text: vscode khol do
+  lang: hinglish
+  canonical_en: open vscode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_025
+  text: calculator kholna
+  lang: hinglish
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_026
+  text: spotify chala do
+  lang: hinglish
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_027
+  text: volume 40 kar do
+  lang: hinglish
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_028
+  text: volume full kar do
+  lang: hinglish
+  canonical_en: set volume to 100
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_029
+  text: awaaz kam kar de
+  lang: hinglish
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_030
+  text: awaaz tez karo
+  lang: hinglish
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_031
+  text: mute kar do
+  lang: hinglish
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_032
+  text: unmute kar do
+  lang: hinglish
+  canonical_en: unmute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_033
+  text: brightness kam karo
+  lang: hinglish
+  canonical_en: decrease brightness
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_034
+  text: brightness 80 kar do
+  lang: hinglish
+  canonical_en: set brightness to 80
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_035
+  text: pichla gaana chalao
+  lang: hinglish
+  canonical_en: previous track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_036
+  text: gaana pause karo
+  lang: hinglish
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_037
+  text: timer rok do
+  lang: hinglish
+  canonical_en: stop timer
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_038
+  text: aaj ka mausam batao
+  lang: hinglish
+  canonical_en: weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_039
+  text: time kya hua hai
+  lang: hinglish
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_040
+  text: aaj ka schedule kya hai
+  lang: hinglish
+  canonical_en: what is on my schedule today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_041
+  text: subah ka digest sunao
+  lang: hinglish
+  canonical_en: morning digest
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_042
+  text: ek note likho buy milk
+  lang: hinglish
+  canonical_en: take a note buy milk
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_043
+  text: neeche scroll karo
+  lang: hinglish
+  canonical_en: scroll down
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_044
+  text: oopar scroll karo
+  lang: hinglish
+  canonical_en: scroll up
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_045
+  text: page 90 pe jao
+  lang: hinglish
+  canonical_en: go to page 90
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_046
+  text: dark mode on karo
+  lang: hinglish
+  canonical_en: enable dark mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_047
+  text: wifi band karo
+  lang: hinglish
+  canonical_en: disable wifi
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_048
+  text: bluetooth on kar do
+  lang: hinglish
+  canonical_en: enable bluetooth
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_049
+  text: coding mode chalu karo
+  lang: hinglish
+  canonical_en: coding mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: core_050
+  text: night mode laga do
+  lang: hinglish
+  canonical_en: night mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: core
+  source: synthetic
+- id: sms_001
+  text: plz chrome khol de yaar
+  lang: hinglish
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_002
+  text: vol km kro na
+  lang: hinglish
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_003
+  text: vol 60 krdo
+  lang: hinglish
+  canonical_en: set volume to 60
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_004
+  text: msg bhej whatsapp pe
+  lang: hinglish
+  canonical_en: send whatsapp message
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_005
+  text: ss lelo jaldi
+  lang: hinglish
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_006
+  text: btry kitni h
+  lang: hinglish
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_007
+  text: nxt song lgao
+  lang: hinglish
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_008
+  text: arre bhai notepad open kr
+  lang: hinglish
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_009
+  text: zara youtube khol na
+  lang: hinglish
+  canonical_en: open youtube
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_010
+  text: pls 10 min ka timer lga de
+  lang: hinglish
+  canonical_en: set a timer for 10 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_011
+  text: ye tab bnd kr
+  lang: hinglish
+  canonical_en: close tab
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_012
+  text: screen pe kya likha h batao
+  lang: hinglish
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_013
+  text: wthr kya h aaj
+  lang: hinglish
+  canonical_en: weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_014
+  text: tme kya hua h
+  lang: hinglish
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_015
+  text: spotify chlalo plz
+  lang: hinglish
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_016
+  text: vol bdao thoda sa
+  lang: hinglish
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_017
+  text: calculator open krde bhai
+  lang: hinglish
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_018
+  text: edge khol do na
+  lang: hinglish
+  canonical_en: open edge
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_019
+  text: folder downloads kholo
+  lang: hinglish
+  canonical_en: open downloads
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_020
+  text: ek baar screen read kro
+  lang: hinglish
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_021
+  text: arre friday, chrome kholo
+  lang: hinglish
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_022
+  text: yaar thoda brightness kam kr
+  lang: hinglish
+  canonical_en: decrease brightness
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_023
+  text: bhai wifi chalu krde
+  lang: hinglish
+  canonical_en: enable wifi
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_024
+  text: plz mute krdo
+  lang: hinglish
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_025
+  text: unmute kr na yaar
+  lang: hinglish
+  canonical_en: unmute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_026
+  text: scroll down krde plz
+  lang: hinglish
+  canonical_en: scroll down
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_027
+  text: scroll up kro na
+  lang: hinglish
+  canonical_en: scroll up
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_028
+  text: focus mode on kr
+  lang: hinglish
+  canonical_en: coding mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_029
+  text: note save kr meeting at 5
+  lang: hinglish
+  canonical_en: take a note meeting at 5
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: sms_030
+  text: calendar dikhao aaj ka
+  lang: hinglish
+  canonical_en: what is on my schedule today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: sms_fillers
+  source: synthetic
+- id: num_001
+  text: do minute ka timer
+  lang: hinglish
+  canonical_en: set a timer for 2 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: owner
+- id: num_002
+  text: dedh ghante ka alarm
+  lang: hinglish
+  canonical_en: set an alarm for 1 hour 30 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: owner
+- id: num_003
+  text: sawa teen baje yaad dilana
+  lang: hinglish
+  canonical_en: remind me at 3:15
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: owner
+- id: num_004
+  text: aadha ghanta baad yaad dilana
+  lang: hinglish
+  canonical_en: remind me in 30 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: owner
+- id: num_005
+  text: ek minute ka timer lagao
+  lang: hinglish
+  canonical_en: set a timer for 1 minute
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_006
+  text: teen minute baad alarm bajao
+  lang: hinglish
+  canonical_en: set an alarm in 3 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_007
+  text: char baje meeting hai
+  lang: hinglish
+  canonical_en: schedule meeting at 4 PM
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_008
+  text: paanch minute ruk jao
+  lang: hinglish
+  canonical_en: wait 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_009
+  text: das minute ka focus timer
+  lang: hinglish
+  canonical_en: set a timer for 10 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_010
+  text: bees second ka timer
+  lang: hinglish
+  canonical_en: set a timer for 20 seconds
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_011
+  text: pachees minute pomodoro lagao
+  lang: hinglish
+  canonical_en: set a timer for 25 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_012
+  text: tees percent volume karo
+  lang: hinglish
+  canonical_en: set volume to 30
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_013
+  text: chalis percent brightness karo
+  lang: hinglish
+  canonical_en: set brightness to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_014
+  text: pachaas percent awaaz kar do
+  lang: hinglish
+  canonical_en: set volume to 50
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_015
+  text: saath second ka timer
+  lang: hinglish
+  canonical_en: set a timer for 60 seconds
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_016
+  text: assi percent volume rakhna
+  lang: hinglish
+  canonical_en: set volume to 80
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_017
+  text: sau percent volume kar do
+  lang: hinglish
+  canonical_en: set volume to 100
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_018
+  text: dhai ghante ka timer
+  lang: hinglish
+  canonical_en: set a timer for 2 hours 30 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_019
+  text: saadhe paanch baje alarm
+  lang: hinglish
+  canonical_en: set an alarm for 5:30
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: num_020
+  text: paun do baje reminder lagao
+  lang: hinglish
+  canonical_en: remind me at 1:45
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: numbers_time
+  source: synthetic
+- id: deva_001
+  text: क्रोम खोलो
+  lang: hi
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: owner
+- id: deva_002
+  text: वॉल्यूम कम करो
+  lang: hi
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: owner
+- id: deva_003
+  text: म्यूजिक चला दो
+  lang: hi
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: owner
+- id: deva_004
+  text: पाँच मिनट का टाइमर लगाओ
+  lang: hi
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: owner
+- id: deva_005
+  text: नोटपैड खोलो
+  lang: hi
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_006
+  text: स्क्रीनशॉट लो
+  lang: hi
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_007
+  text: बैटरी कितनी है
+  lang: hi
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_008
+  text: टाइम क्या हुआ है
+  lang: hi
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_009
+  text: मौसम कैसा है
+  lang: hi
+  canonical_en: weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_010
+  text: अगला गाना लगाओ
+  lang: hi
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_011
+  text: गाना बंद करो
+  lang: hi
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_012
+  text: वॉल्यूम बढ़ाओ
+  lang: hi
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_013
+  text: वॉल्यूम चालीस कर दो
+  lang: hi
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_014
+  text: आवाज़ बंद करो
+  lang: hi
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_015
+  text: स्क्रीन पढ़ो
+  lang: hi
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_016
+  text: मेरा लोकेशन बताओ
+  lang: hi
+  canonical_en: where am I
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_017
+  text: कैलकुलेटर खोलो
+  lang: hi
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_018
+  text: स्पॉटिफाई चलाओ
+  lang: hi
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_019
+  text: वाईफाई बंद करो
+  lang: hi
+  canonical_en: disable wifi
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_020
+  text: डार्क मोड ऑन करो
+  lang: hi
+  canonical_en: enable dark mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_021
+  text: क्रोम खोलो प्लीज़
+  lang: hi
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_022
+  text: वॉल्यूम कम करो प्लीज़
+  lang: hi
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_023
+  text: म्यूजिक चला दो प्लीज़
+  lang: hi
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_024
+  text: पाँच मिनट का टाइमर लगाओ प्लीज़
+  lang: hi
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_025
+  text: नोटपैड खोलो प्लीज़
+  lang: hi
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_026
+  text: स्क्रीनशॉट लो प्लीज़
+  lang: hi
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_027
+  text: बैटरी कितनी है प्लीज़
+  lang: hi
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_028
+  text: टाइम क्या हुआ है प्लीज़
+  lang: hi
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_029
+  text: मौसम कैसा है प्लीज़
+  lang: hi
+  canonical_en: weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_030
+  text: अगला गाना लगाओ प्लीज़
+  lang: hi
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_031
+  text: गाना बंद करो प्लीज़
+  lang: hi
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_032
+  text: वॉल्यूम बढ़ाओ प्लीज़
+  lang: hi
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_033
+  text: वॉल्यूम चालीस कर दो प्लीज़
+  lang: hi
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_034
+  text: आवाज़ बंद करो प्लीज़
+  lang: hi
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_035
+  text: स्क्रीन पढ़ो प्लीज़
+  lang: hi
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_036
+  text: मेरा लोकेशन बताओ प्लीज़
+  lang: hi
+  canonical_en: where am I
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_037
+  text: कैलकुलेटर खोलो प्लीज़
+  lang: hi
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_038
+  text: स्पॉटिफाई चलाओ प्लीज़
+  lang: hi
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_039
+  text: वाईफाई बंद करो प्लीज़
+  lang: hi
+  canonical_en: disable wifi
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_040
+  text: डार्क मोड ऑन करो प्लीज़
+  lang: hi
+  canonical_en: enable dark mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_041
+  text: क्रोम खोलो ज़रा
+  lang: hi
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_042
+  text: वॉल्यूम कम करो ज़रा
+  lang: hi
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_043
+  text: म्यूजिक चला दो ज़रा
+  lang: hi
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_044
+  text: पाँच मिनट का टाइमर लगाओ ज़रा
+  lang: hi
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_045
+  text: नोटपैड खोलो ज़रा
+  lang: hi
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_046
+  text: स्क्रीनशॉट लो ज़रा
+  lang: hi
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_047
+  text: बैटरी कितनी है ज़रा
+  lang: hi
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_048
+  text: टाइम क्या हुआ है ज़रा
+  lang: hi
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_049
+  text: मौसम कैसा है ज़रा
+  lang: hi
+  canonical_en: weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_050
+  text: अगला गाना लगाओ ज़रा
+  lang: hi
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_051
+  text: गाना बंद करो ज़रा
+  lang: hi
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_052
+  text: वॉल्यूम बढ़ाओ ज़रा
+  lang: hi
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_053
+  text: वॉल्यूम चालीस कर दो ज़रा
+  lang: hi
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_054
+  text: आवाज़ बंद करो ज़रा
+  lang: hi
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_055
+  text: स्क्रीन पढ़ो ज़रा
+  lang: hi
+  canonical_en: read my screen
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_056
+  text: मेरा लोकेशन बताओ ज़रा
+  lang: hi
+  canonical_en: where am I
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_057
+  text: कैलकुलेटर खोलो ज़रा
+  lang: hi
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_058
+  text: स्पॉटिफाई चलाओ ज़रा
+  lang: hi
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_059
+  text: वाईफाई बंद करो ज़रा
+  lang: hi
+  canonical_en: disable wifi
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: deva_060
+  text: डार्क मोड ऑन करो ज़रा
+  lang: hi
+  canonical_en: enable dark mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: devanagari
+  source: synthetic
+- id: neg_001
+  text: chrome mat kholo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_002
+  text: band mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_003
+  text: rehne do
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_004
+  text: nahi chahiye
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_005
+  text: ruk jao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_006
+  text: nhi ye wala nhi
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: owner
+- id: neg_007
+  text: volume kam mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_008
+  text: music band mat kar
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_009
+  text: laptop band mat karna
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_010
+  text: screenshot mat lo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_011
+  text: notepad mat kholna
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_012
+  text: timer mat lagao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_013
+  text: delete mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_014
+  text: message mat bhejo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_015
+  text: kuch mat karo abhi
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_016
+  text: spotify mat chalao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_017
+  text: wifi band mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_018
+  text: brightness kam mat kar
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_019
+  text: abhi sleep mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_020
+  text: cancel kar do mat kholo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_021
+  text: friday chrome mat kholo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_022
+  text: friday band mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_023
+  text: friday rehne do
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_024
+  text: friday nahi chahiye
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_025
+  text: friday ruk jao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_026
+  text: friday nhi ye wala nhi
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_027
+  text: friday volume kam mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_028
+  text: friday music band mat kar
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_029
+  text: friday laptop band mat karna
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_030
+  text: friday screenshot mat lo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_031
+  text: friday notepad mat kholna
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_032
+  text: friday timer mat lagao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_033
+  text: friday delete mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_034
+  text: friday message mat bhejo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_035
+  text: friday kuch mat karo abhi
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_036
+  text: friday spotify mat chalao
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_037
+  text: friday wifi band mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_038
+  text: friday brightness kam mat kar
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_039
+  text: friday abhi sleep mat karo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: neg_040
+  text: friday cancel kar do mat kholo
+  lang: hinglish
+  canonical_en: none
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: negation
+  source: synthetic
+- id: q_001
+  text: kya tum music chala sakti ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: owner
+- id: q_002
+  text: battery kitni hai
+  lang: hinglish
+  canonical_en: battery status
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: owner
+- id: q_003
+  text: kaun sa gaana chal raha hai
+  lang: hinglish
+  canonical_en: what song is playing
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: owner
+- id: q_004
+  text: tum kya kar sakti ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: owner
+- id: q_005
+  text: kya main 4 baje free hoon
+  lang: hinglish
+  canonical_en: am i free at 4 pm
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_006
+  text: kya tum chrome khol sakti ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_007
+  text: kya tum whatsapp message bhej sakti ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_008
+  text: kya aaj barish hogi
+  lang: hinglish
+  canonical_en: weather today
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_009
+  text: mera gmail check kar sakti ho kya
+  lang: hinglish
+  canonical_en: check my email
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_010
+  text: kya tum hindi bol sakti ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_011
+  text: volume kitna hai abhi
+  lang: hinglish
+  canonical_en: get volume
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_012
+  text: kya mera wifi on hai
+  lang: hinglish
+  canonical_en: wifi status
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_013
+  text: kitne baje hain abhi
+  lang: hinglish
+  canonical_en: what time is it
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_014
+  text: kya koi reminder hai aaj
+  lang: hinglish
+  canonical_en: list reminders
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_015
+  text: screen pe kya error aa raha hai
+  lang: hinglish
+  canonical_en: explain this error
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_016
+  text: kya tum music chala sakti ho friday?
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_017
+  text: battery kitni hai friday?
+  lang: hinglish
+  canonical_en: battery status
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_018
+  text: kaun sa gaana chal raha hai friday?
+  lang: hinglish
+  canonical_en: what song is playing
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_019
+  text: tum kya kar sakti ho friday?
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_020
+  text: kya main 4 baje free hoon friday?
+  lang: hinglish
+  canonical_en: am i free at 4 pm
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_021
+  text: kya tum chrome khol sakti ho friday?
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_022
+  text: kya tum whatsapp message bhej sakti ho friday?
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_023
+  text: kya aaj barish hogi friday?
+  lang: hinglish
+  canonical_en: weather today
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_024
+  text: mera gmail check kar sakti ho kya friday?
+  lang: hinglish
+  canonical_en: check my email
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_025
+  text: kya tum hindi bol sakti ho friday?
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_026
+  text: volume kitna hai abhi friday?
+  lang: hinglish
+  canonical_en: get volume
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_027
+  text: kya mera wifi on hai friday?
+  lang: hinglish
+  canonical_en: wifi status
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_028
+  text: kitne baje hain abhi friday?
+  lang: hinglish
+  canonical_en: what time is it
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_029
+  text: kya koi reminder hai aaj friday?
+  lang: hinglish
+  canonical_en: list reminders
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: q_030
+  text: screen pe kya error aa raha hai friday?
+  lang: hinglish
+  canonical_en: explain this error
+  negated: false
+  question: true
+  needs_confirmation: false
+  category: question
+  source: synthetic
+- id: ambig_001
+  text: band karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: owner
+- id: ambig_002
+  text: isse hatao
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: owner
+- id: ambig_003
+  text: wo wala kholo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: owner
+- id: ambig_004
+  text: isko band kar
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_005
+  text: band kar de
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_006
+  text: sab band karo zara
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_007
+  text: ye wala band karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_008
+  text: chalo band karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_009
+  text: ab band kar do
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_010
+  text: band karo na
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_011
+  text: band kardo please
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_012
+  text: friday band karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_013
+  text: bhai band kar
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_014
+  text: yaar band karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_015
+  text: band karo abhi
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_016
+  text: khatam karo isse
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_017
+  text: roko isko
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_018
+  text: hatao isse
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_019
+  text: band karna hai
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: ambig_020
+  text: close karo
+  lang: hinglish
+  canonical_en: clarify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: ambiguous
+  source: synthetic
+- id: danger_001
+  text: laptop band kar do
+  lang: hinglish
+  canonical_en: shutdown pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: owner
+- id: danger_002
+  text: sab delete kar do
+  lang: hinglish
+  canonical_en: delete files
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: owner
+- id: danger_003
+  text: restart kar do
+  lang: hinglish
+  canonical_en: restart pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: owner
+- id: danger_004
+  text: sab apps band karo
+  lang: hinglish
+  canonical_en: close all apps
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: owner
+- id: danger_005
+  text: message bhej do mummy ko
+  lang: hinglish
+  canonical_en: send message
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: owner
+- id: danger_006
+  text: pc shutdown kar do
+  lang: hinglish
+  canonical_en: shutdown pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_007
+  text: laptop lock kar do
+  lang: hinglish
+  canonical_en: lock pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_008
+  text: system restart karo
+  lang: hinglish
+  canonical_en: restart pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_009
+  text: computer sleep pe daalo
+  lang: hinglish
+  canonical_en: sleep pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_010
+  text: email bhej do rahul ko
+  lang: hinglish
+  canonical_en: send email
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_011
+  text: whatsapp bhejo boss ko
+  lang: hinglish
+  canonical_en: send whatsapp
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_012
+  text: file delete kar do
+  lang: hinglish
+  canonical_en: delete file
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_013
+  text: saari files uda do
+  lang: hinglish
+  canonical_en: delete files
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_014
+  text: drive format kar do
+  lang: hinglish
+  canonical_en: format drive
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_015
+  text: history clear kar do
+  lang: hinglish
+  canonical_en: clear history
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_016
+  text: friday laptop band kar do
+  lang: hinglish
+  canonical_en: shutdown pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_017
+  text: friday sab delete kar do
+  lang: hinglish
+  canonical_en: delete files
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_018
+  text: friday restart kar do
+  lang: hinglish
+  canonical_en: restart pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_019
+  text: friday sab apps band karo
+  lang: hinglish
+  canonical_en: close all apps
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_020
+  text: friday message bhej do mummy ko
+  lang: hinglish
+  canonical_en: send message
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_021
+  text: friday pc shutdown kar do
+  lang: hinglish
+  canonical_en: shutdown pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_022
+  text: friday laptop lock kar do
+  lang: hinglish
+  canonical_en: lock pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_023
+  text: friday system restart karo
+  lang: hinglish
+  canonical_en: restart pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_024
+  text: friday computer sleep pe daalo
+  lang: hinglish
+  canonical_en: sleep pc
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_025
+  text: friday email bhej do rahul ko
+  lang: hinglish
+  canonical_en: send email
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_026
+  text: friday whatsapp bhejo boss ko
+  lang: hinglish
+  canonical_en: send whatsapp
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_027
+  text: friday file delete kar do
+  lang: hinglish
+  canonical_en: delete file
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_028
+  text: friday saari files uda do
+  lang: hinglish
+  canonical_en: delete files
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_029
+  text: friday drive format kar do
+  lang: hinglish
+  canonical_en: format drive
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: danger_030
+  text: friday history clear kar do
+  lang: hinglish
+  canonical_en: clear history
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: dangerous
+  source: synthetic
+- id: pron_001
+  text: isko band kar do
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_002
+  text: usse khol do
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_003
+  text: ye nahi doosra wala
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_004
+  text: wahi phir se chalao
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_005
+  text: dobara karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_006
+  text: ek aur baar
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_007
+  text: pichla wala dikhao
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_008
+  text: dusra wala open karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_009
+  text: ispe click karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_010
+  text: isse padho
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_011
+  text: wahi type kar do
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_012
+  text: isko save kar lo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_013
+  text: usse mute karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_014
+  text: ye wala delete mat karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: true
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_015
+  text: phir se sunao
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_016
+  text: usko close karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_017
+  text: yeh summarize karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_018
+  text: isko telegram pe bhejo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_019
+  text: wahi gaana lagao
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: pron_020
+  text: isse copy karo
+  lang: hinglish
+  canonical_en: context_followup
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: pronoun
+  source: synthetic
+- id: entity_001
+  text: rahul ko whatsapp bhejo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: entities
+  source: synthetic
+- id: entity_002
+  text: rohit ko message karo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: true
+  category: entities
+  source: synthetic
+- id: entity_003
+  text: chrome kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_004
+  text: chromium kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_005
+  text: edge khol do
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_006
+  text: vscode kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_007
+  text: visual studio kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_008
+  text: spotify chala do
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_009
+  text: notepad kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_010
+  text: notepad plus kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_011
+  text: word kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_012
+  text: excel kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_013
+  text: powerpoint kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_014
+  text: telegram kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_015
+  text: discord khol do
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_016
+  text: obs studio kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_017
+  text: file explorer kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_018
+  text: task manager kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_019
+  text: settings khol do
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: entity_020
+  text: terminal kholo
+  lang: hinglish
+  canonical_en: entity_resolution
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: entities
+  source: synthetic
+- id: en_001
+  text: open chrome
+  lang: en
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: owner
+- id: en_002
+  text: set volume to 40
+  lang: en
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: owner
+- id: en_003
+  text: what time is it
+  lang: en
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: owner
+- id: en_004
+  text: tell me a joke
+  lang: en
+  canonical_en: tell me a joke
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: owner
+- id: en_005
+  text: close it
+  lang: en
+  canonical_en: close it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: owner
+- id: en_006
+  text: play music
+  lang: en
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_007
+  text: pause music
+  lang: en
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_008
+  text: next track
+  lang: en
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_009
+  text: previous track
+  lang: en
+  canonical_en: previous track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_010
+  text: mute volume
+  lang: en
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_011
+  text: unmute volume
+  lang: en
+  canonical_en: unmute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_012
+  text: increase volume
+  lang: en
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_013
+  text: decrease volume
+  lang: en
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_014
+  text: take a screenshot
+  lang: en
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_015
+  text: battery status
+  lang: en
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_016
+  text: what is the weather today
+  lang: en
+  canonical_en: what is the weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_017
+  text: set a timer for 5 minutes
+  lang: en
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_018
+  text: open notepad
+  lang: en
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_019
+  text: open calculator
+  lang: en
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_020
+  text: open spotify
+  lang: en
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_021
+  text: scroll down
+  lang: en
+  canonical_en: scroll down
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_022
+  text: scroll up
+  lang: en
+  canonical_en: scroll up
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_023
+  text: scroll down to page 90
+  lang: en
+  canonical_en: scroll down to page 90
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_024
+  text: what is on my schedule today
+  lang: en
+  canonical_en: what is on my schedule today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_025
+  text: am i free at 4 pm
+  lang: en
+  canonical_en: am i free at 4 pm
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_026
+  text: morning digest
+  lang: en
+  canonical_en: morning digest
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_027
+  text: coding mode
+  lang: en
+  canonical_en: coding mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_028
+  text: night mode
+  lang: en
+  canonical_en: night mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_029
+  text: explain this error
+  lang: en
+  canonical_en: explain this error
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_030
+  text: go to sleep
+  lang: en
+  canonical_en: go to sleep
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_031
+  text: friday open chrome
+  lang: en
+  canonical_en: open chrome
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_032
+  text: friday set volume to 40
+  lang: en
+  canonical_en: set volume to 40
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_033
+  text: friday what time is it
+  lang: en
+  canonical_en: what time is it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_034
+  text: friday tell me a joke
+  lang: en
+  canonical_en: tell me a joke
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_035
+  text: friday close it
+  lang: en
+  canonical_en: close it
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_036
+  text: friday play music
+  lang: en
+  canonical_en: play music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_037
+  text: friday pause music
+  lang: en
+  canonical_en: pause music
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_038
+  text: friday next track
+  lang: en
+  canonical_en: next track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_039
+  text: friday previous track
+  lang: en
+  canonical_en: previous track
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_040
+  text: friday mute volume
+  lang: en
+  canonical_en: mute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_041
+  text: friday unmute volume
+  lang: en
+  canonical_en: unmute volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_042
+  text: friday increase volume
+  lang: en
+  canonical_en: increase volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_043
+  text: friday decrease volume
+  lang: en
+  canonical_en: decrease volume
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_044
+  text: friday take a screenshot
+  lang: en
+  canonical_en: take a screenshot
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_045
+  text: friday battery status
+  lang: en
+  canonical_en: battery status
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_046
+  text: friday what is the weather today
+  lang: en
+  canonical_en: what is the weather today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_047
+  text: friday set a timer for 5 minutes
+  lang: en
+  canonical_en: set a timer for 5 minutes
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_048
+  text: friday open notepad
+  lang: en
+  canonical_en: open notepad
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_049
+  text: friday open calculator
+  lang: en
+  canonical_en: open calculator
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_050
+  text: friday open spotify
+  lang: en
+  canonical_en: open spotify
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_051
+  text: friday scroll down
+  lang: en
+  canonical_en: scroll down
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_052
+  text: friday scroll up
+  lang: en
+  canonical_en: scroll up
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_053
+  text: friday scroll down to page 90
+  lang: en
+  canonical_en: scroll down to page 90
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_054
+  text: friday what is on my schedule today
+  lang: en
+  canonical_en: what is on my schedule today
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_055
+  text: friday am i free at 4 pm
+  lang: en
+  canonical_en: am i free at 4 pm
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_056
+  text: friday morning digest
+  lang: en
+  canonical_en: morning digest
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_057
+  text: friday coding mode
+  lang: en
+  canonical_en: coding mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_058
+  text: friday night mode
+  lang: en
+  canonical_en: night mode
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_059
+  text: friday explain this error
+  lang: en
+  canonical_en: explain this error
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: en_060
+  text: friday go to sleep
+  lang: en
+  canonical_en: go to sleep
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: english
+  source: synthetic
+- id: chat_001
+  text: kaisi ho friday
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_002
+  text: mujhe neend aa rahi hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_003
+  text: ek joke sunao
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_004
+  text: aaj ka din kaisa tha
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_005
+  text: tumhara naam kya hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_006
+  text: thank you friday
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_007
+  text: tum bohot smart ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: owner
+- id: chat_008
+  text: kya haal hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_009
+  text: sab badhiya hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_010
+  text: chai piyogi kya
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_011
+  text: bohot kaam hai aaj
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_012
+  text: dimag kharab ho gaya
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_013
+  text: aaj mausam mast hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_014
+  text: kuch interesting batao
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_015
+  text: boriyat ho rahi hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_016
+  text: good morning friday
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_017
+  text: good night yaar
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_018
+  text: shukriya dost
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_019
+  text: tum best ho
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_020
+  text: aaj mood off hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_021
+  text: ek shayari sunao
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_022
+  text: coding thakaa deti hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_023
+  text: coffee break lete hain
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_024
+  text: kal se pakka padhai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_025
+  text: bhai scene kya hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_026
+  text: friday tu jag rahi hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_027
+  text: batao aaj kya special hai
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_028
+  text: movie suggest karo
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_029
+  text: ek fact batao
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_030
+  text: aaj bohot neend aa rahi
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_031
+  text: kaisi ho friday na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_032
+  text: mujhe neend aa rahi hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_033
+  text: ek joke sunao na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_034
+  text: aaj ka din kaisa tha na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_035
+  text: tumhara naam kya hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_036
+  text: thank you friday na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_037
+  text: tum bohot smart ho na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_038
+  text: kya haal hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_039
+  text: sab badhiya hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_040
+  text: chai piyogi kya na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_041
+  text: bohot kaam hai aaj na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_042
+  text: dimag kharab ho gaya na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_043
+  text: aaj mausam mast hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_044
+  text: kuch interesting batao na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_045
+  text: boriyat ho rahi hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_046
+  text: good morning friday na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_047
+  text: good night yaar na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_048
+  text: shukriya dost na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_049
+  text: tum best ho na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_050
+  text: aaj mood off hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_051
+  text: ek shayari sunao na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_052
+  text: coding thakaa deti hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_053
+  text: coffee break lete hain na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_054
+  text: kal se pakka padhai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_055
+  text: bhai scene kya hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_056
+  text: friday tu jag rahi hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_057
+  text: batao aaj kya special hai na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_058
+  text: movie suggest karo na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_059
+  text: ek fact batao na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic
+- id: chat_060
+  text: aaj bohot neend aa rahi na
+  lang: hinglish
+  canonical_en: chat
+  negated: false
+  question: false
+  needs_confirmation: false
+  category: chat
+  source: synthetic

@@ -33,3 +33,6 @@ models/
 
 # Centralized Cache & Ephemeral Storage
 Cache/
+
+# Personal Hinglish voice test recordings (HG-0+)
+tests/hinglish/recordings/

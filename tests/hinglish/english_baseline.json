@@ -1,0 +1,362 @@
+{
+  "en_001": {
+    "text": "open chrome",
+    "type": "APP_LAUNCH",
+    "title": "Opening Chrome",
+    "reply": "Opening Chrome on your desktop for you, Sir."
+  },
+  "en_002": {
+    "text": "set volume to 40",
+    "type": "VOLUME_SET",
+    "title": "Setting Volume 40%",
+    "reply": "Setting master volume to 40%, Sir."
+  },
+  "en_003": {
+    "text": "what time is it",
+    "type": "TIME",
+    "title": "Current Time",
+    "reply": "The current time is 01:49 AM, Sir."
+  },
+  "en_004": {
+    "text": "tell me a joke",
+    "type": "JOKE",
+    "title": "Friday: Joke",
+    "reply": "Why do programmers prefer dark mode? Because light attracts bugs!"
+  },
+  "en_005": {
+    "text": "close it",
+    "type": "APP_CLOSE",
+    "title": "Closing Chrome",
+    "reply": "Closing Chrome, Sir."
+  },
+  "en_006": {
+    "text": "play music",
+    "type": "SPOTIFY_PLAY",
+    "title": "Spotify: Playing",
+    "reply": "Opening Spotify and starting your music, Sir."
+  },
+  "en_007": {
+    "text": "pause music",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Paused",
+    "reply": "Paused music on Spotify, Sir."
+  },
+  "en_008": {
+    "text": "next track",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Next",
+    "reply": "Skipping to the next track on Spotify, Sir."
+  },
+  "en_009": {
+    "text": "previous track",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Previous",
+    "reply": "Returning to the previous track, Sir."
+  },
+  "en_010": {
+    "text": "mute volume",
+    "type": "VOLUME_MUTE",
+    "title": "Muting Audio",
+    "reply": "Muting master audio, Sir."
+  },
+  "en_011": {
+    "text": "unmute volume",
+    "type": "VOLUME_UNMUTE",
+    "title": "Unmuting Audio",
+    "reply": "Unmuting master audio, Sir."
+  },
+  "en_012": {
+    "text": "increase volume",
+    "type": "VOLUME_CHANGE",
+    "title": "Volume +10%",
+    "reply": "Increasing volume by 10%, Sir."
+  },
+  "en_013": {
+    "text": "decrease volume",
+    "type": "VOLUME_CHANGE",
+    "title": "Volume -10%",
+    "reply": "Decreasing volume by 10%, Sir."
+  },
+  "en_014": {
+    "text": "take a screenshot",
+    "type": "TALK",
+    "title": "Friday",
+    "reply": "I have captured the screen and saved it to your desktop, Sir."
+  },
+  "en_015": {
+    "text": "battery status",
+    "type": "BATTERY_STATUS",
+    "title": "Checking Battery",
+    "reply": "Checking system battery telemetry, Sir..."
+  },
+  "en_016": {
+    "text": "what is the weather today",
+    "type": "TALK",
+    "title": "Friday",
+    "reply": "I’m checking the local forecast for you, Sir."
+  },
+  "en_017": {
+    "text": "set a timer for 5 minutes",
+    "type": "TIMER",
+    "title": "Focus Timer (5m)",
+    "reply": "Started your 5m focus timer, Sir."
+  },
+  "en_018": {
+    "text": "open notepad",
+    "type": "APP_LAUNCH",
+    "title": "Opening Notepad",
+    "reply": "Opening Notepad on your desktop for you, Sir."
+  },
+  "en_019": {
+    "text": "open calculator",
+    "type": "APP_LAUNCH",
+    "title": "Opening Calculator",
+    "reply": "Opening Calculator on your desktop for you, Sir."
+  },
+  "en_020": {
+    "text": "open spotify",
+    "type": "APP_LAUNCH",
+    "title": "Opening Spotify",
+    "reply": "Opening Spotify on your desktop for you, Sir."
+  },
+  "en_021": {
+    "text": "scroll down",
+    "type": "SCREEN_SCROLL",
+    "title": "Scroll Down",
+    "reply": "Scrolling down for you, Sir."
+  },
+  "en_022": {
+    "text": "scroll up",
+    "type": "SCREEN_SCROLL",
+    "title": "Scroll Up",
+    "reply": "Scrolling up for you, Sir."
+  },
+  "en_023": {
+    "text": "scroll down to page 90",
+    "type": "SCREEN_SCROLL",
+    "title": "Page 90",
+    "reply": "Jumping to page 90 for you, Sir."
+  },
+  "en_024": {
+    "text": "what is on my schedule today",
+    "type": "CALENDAR_QUERY",
+    "title": "Today's Schedule",
+    "reply": "You have no meetings or events scheduled for today, Sir."
+  },
+  "en_025": {
+    "text": "am i free at 4 pm",
+    "type": "CALENDAR_QUERY",
+    "title": "Availability",
+    "reply": "Yes, you are free at 4:00 PM on Dec 10, Sir."
+  },
+  "en_026": {
+    "text": "morning digest",
+    "type": "DAILY_DIGEST",
+    "title": "Morning Digest",
+    "reply": "Friday Morning Daily Digest:\n• Weather: Weather in Khadki: 20°C (feels like 20°C), Smoky haze, humidity 58%.\n• Calendar: You have no meetings or events scheduled for today, Sir.\n• Reminders: No pending reminders."
+  },
+  "en_027": {
+    "text": "coding mode",
+    "type": "FOCUS_PROFILE",
+    "title": "Coding Mode",
+    "reply": "Coding mode activated: VS Code & Terminal opened, focus music toggled, and Do Not Disturb enabled, Sir."
+  },
+  "en_028": {
+    "text": "night mode",
+    "type": "FOCUS_PROFILE",
+    "title": "Night Mode",
+    "reply": "Night mode activated: brightness dimmed to 25%, volume lowered, and Do Not Disturb enabled, Sir."
+  },
+  "en_029": {
+    "text": "explain this error",
+    "type": "SCREEN_CONTEXT",
+    "title": "Screen Context",
+    "reply": "Sir, that is not an error; it is PowerPoint’s formula builder. To type it manually, use the star for multiplication and the caret for powers. If you want it to look pretty, just keep using the Insert Equation tool."
+  },
+  "en_030": {
+    "text": "go to sleep",
+    "type": "FRIDAY_SLEEP",
+    "title": "Friday Asleep",
+    "reply": "Standing by, Sir. Call me whenever you need me."
+  },
+  "en_031": {
+    "text": "friday open chrome",
+    "type": "APP_LAUNCH",
+    "title": "Opening Chrome",
+    "reply": "Opening Chrome on your desktop for you, Sir."
+  },
+  "en_032": {
+    "text": "friday set volume to 40",
+    "type": "VOLUME_SET",
+    "title": "Setting Volume 40%",
+    "reply": "Setting master volume to 40%, Sir."
+  },
+  "en_033": {
+    "text": "friday what time is it",
+    "type": "TIME",
+    "title": "Current Time",
+    "reply": "The current time is 01:49 AM, Sir."
+  },
+  "en_034": {
+    "text": "friday tell me a joke",
+    "type": "JOKE",
+    "title": "Friday: Joke",
+    "reply": "An SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?'"
+  },
+  "en_035": {
+    "text": "friday close it",
+    "type": "APP_CLOSE",
+    "title": "Closing Chrome",
+    "reply": "Closing Chrome, Sir."
+  },
+  "en_036": {
+    "text": "friday play music",
+    "type": "SPOTIFY_PLAY",
+    "title": "Spotify: Playing",
+    "reply": "Opening Spotify and starting your music, Sir."
+  },
+  "en_037": {
+    "text": "friday pause music",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Paused",
+    "reply": "Paused music on Spotify, Sir."
+  },
+  "en_038": {
+    "text": "friday next track",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Next",
+    "reply": "Skipping to the next track on Spotify, Sir."
+  },
+  "en_039": {
+    "text": "friday previous track",
+    "type": "SPOTIFY_CONTROL",
+    "title": "Spotify: Previous",
+    "reply": "Returning to the previous track, Sir."
+  },
+  "en_040": {
+    "text": "friday mute volume",
+    "type": "VOLUME_MUTE",
+    "title": "Muting Audio",
+    "reply": "Muting master audio, Sir."
+  },
+  "en_041": {
+    "text": "friday unmute volume",
+    "type": "VOLUME_UNMUTE",
+    "title": "Unmuting Audio",
+    "reply": "Unmuting master audio, Sir."
+  },
+  "en_042": {
+    "text": "friday increase volume",
+    "type": "VOLUME_CHANGE",
+    "title": "Volume +10%",
+    "reply": "Increasing volume by 10%, Sir."
+  },
+  "en_043": {
+    "text": "friday decrease volume",
+    "type": "VOLUME_CHANGE",
+    "title": "Volume -10%",
+    "reply": "Decreasing volume by 10%, Sir."
+  },
+  "en_044": {
+    "text": "friday take a screenshot",
+    "type": "TALK",
+    "title": "Friday",
+    "reply": "Screenshot captured."
+  },
+  "en_045": {
+    "text": "friday battery status",
+    "type": "BATTERY_STATUS",
+    "title": "Checking Battery",
+    "reply": "Checking system battery telemetry, Sir..."
+  },
+  "en_046": {
+    "text": "friday what is the weather today",
+    "type": "TALK",
+    "title": "Friday",
+    "reply": "Checking local weather data for you"
+  },
+  "en_047": {
+    "text": "friday set a timer for 5 minutes",
+    "type": "TIMER",
+    "title": "Focus Timer (5m)",
+    "reply": "Started your 5m focus timer, Sir."
+  },
+  "en_048": {
+    "text": "friday open notepad",
+    "type": "APP_LAUNCH",
+    "title": "Opening Notepad",
+    "reply": "Opening Notepad on your desktop for you, Sir."
+  },
+  "en_049": {
+    "text": "friday open calculator",
+    "type": "APP_LAUNCH",
+    "title": "Opening Calculator",
+    "reply": "Opening Calculator on your desktop for you, Sir."
+  },
+  "en_050": {
+    "text": "friday open spotify",
+    "type": "APP_LAUNCH",
+    "title": "Opening Spotify",
+    "reply": "Opening Spotify on your desktop for you, Sir."
+  },
+  "en_051": {
+    "text": "friday scroll down",
+    "type": "SCREEN_SCROLL",
+    "title": "Scroll Down",
+    "reply": "Scrolling down for you, Sir."
+  },
+  "en_052": {
+    "text": "friday scroll up",
+    "type": "SCREEN_SCROLL",
+    "title": "Scroll Up",
+    "reply": "Scrolling up for you, Sir."
+  },
+  "en_053": {
+    "text": "friday scroll down to page 90",
+    "type": "SCREEN_SCROLL",
+    "title": "Page 90",
+    "reply": "Jumping to page 90 for you, Sir."
+  },
+  "en_054": {
+    "text": "friday what is on my schedule today",
+    "type": "CALENDAR_QUERY",
+    "title": "Today's Schedule",
+    "reply": "You have no meetings or events scheduled for today, Sir."
+  },
+  "en_055": {
+    "text": "friday am i free at 4 pm",
+    "type": "CALENDAR_QUERY",
+    "title": "Availability",
+    "reply": "Yes, you are free at 4:00 PM on Dec 10, Sir."
+  },
+  "en_056": {
+    "text": "friday morning digest",
+    "type": "DAILY_DIGEST",
+    "title": "Morning Digest",
+    "reply": "Friday Morning Daily Digest:\n• Weather: Weather in Khadki: 20°C (feels like 20°C), Smoky haze, humidity 58%.\n• Calendar: You have no meetings or events scheduled for today, Sir.\n• Reminders: No pending reminders."
+  },
+  "en_057": {
+    "text": "friday coding mode",
+    "type": "TALK",
+    "title": "Friday",
+    "reply": "I am ready to help you with coding, Sir."
+  },
+  "en_058": {
+    "text": "friday night mode",
+    "type": "ROUTINE",
+    "title": "Routine: Night Mode",
+    "reply": "Starting Night Mode, Sir."
+  },
+  "en_059": {
+    "text": "friday explain this error",
+    "type": "SCREEN_CONTEXT",
+    "title": "DSA UNIT IV.pdf - Personal - Microsoft​ Edge",
+    "reply": "Sir, that is not an error. It is a B-Tree example from your DSA notes. To fix your confusion, verify the order-3 rule: two keys, three children. Insert 1 through 10 sequentially. Split nodes when they exceed two keys."
+  },
+  "en_060": {
+    "text": "friday go to sleep",
+    "type": "FRIDAY_SLEEP",
+    "title": "Friday Asleep",
+    "reply": "Standing by, Sir. Call me whenever you need me."
+  }
+}

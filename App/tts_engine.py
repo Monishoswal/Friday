@@ -123,7 +123,8 @@ class TTSEngine:
         t = re.sub(r"https?://\S+", "", text)
         t = re.sub(r"[`*_~#\[\]()<>|\\]", " ", t)
         t = t.replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'").replace("—", " - ").replace("–", " - ")
-        t = re.sub(r"[^\x20-\x7E]", " ", t)
+        # Preserve ASCII, Devanagari (\u0900-\u097F), and accented Latin (\u00C0-\u024F); strip emojis/symbols
+        t = re.sub(r"[^\x20-\x7E\u0900-\u097F\u00C0-\u024F]", " ", t)
         t = re.sub(r"\s+", " ", t).strip()
         # Preserve complete full sentences up to 1000 characters
         if len(t) > 1000:

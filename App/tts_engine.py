@@ -196,8 +196,18 @@ class TTSEngine:
             if voice_cloner and voice_cloner.is_available():
                 if not self._stop_requested:
                     try:
+                        tts_text = clean
+                        try:
+                            from config import load_config
+                            from lang_detect import detect_language
+                            from hinglish_lexicon import respell_hinglish_for_tts
+                            if load_config().get("tts_hinglish_mode", "respell") == "respell":
+                                if detect_language(clean).get("lang") != "en":
+                                    tts_text = respell_hinglish_for_tts(clean)
+                        except Exception:
+                            tts_text = clean
                         spoken = voice_cloner.speak(
-                            clean,
+                            tts_text,
                             stop_requested_fn=lambda: self._stop_requested,
                             on_start=on_start,
                             on_done=None

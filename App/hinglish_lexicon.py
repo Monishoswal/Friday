@@ -177,3 +177,24 @@ DANGEROUS_CANONICALS: Set[str] = {
 
 CONFIRM_WORDS: Set[str] = {"haan", "ha", "haanji", "pakka", "bilkul", "theek", "ok", "yes", "kar do", "kar de"}
 DENY_WORDS: Set[str] = {"nahi", "mat", "ruko", "cancel", "rehne", "no", "stop"}
+
+TTS_RESPELL_MAP: Dict[str, str] = {
+    "khol": "kho-l", "kholti": "khol-tee", "kar": "kuh-r", "karo": "kuh-ro",
+    "rahi": "ruh-hee", "raha": "ruh-haa", "nahi": "nuh-hee", "samajh": "suh-mujh",
+    "aaya": "aa-yaa", "gaana": "gaa-naa", "awaaz": "aa-waaz", "thodi": "tho-dee",
+    "kam": "kuhm", "mast": "muhst", "ekdum": "ek-duhm", "chala": "chuh-laa",
+    "band": "buhnd", "pakka": "puhk-kaa", "mera": "meh-raa", "mausam": "mau-suhm",
+    "accha": "uhch-chaa", "bhai": "bhaa-ee", "abhi": "uh-bhee", "chalti": "chuhl-tee",
+}
+
+
+def respell_hinglish_for_tts(text: str) -> str:
+    """Phonetic respelling helper for English Kokoro voice reading Roman Hinglish."""
+    import re
+    if not text:
+        return ""
+    return re.sub(
+        r"[A-Za-z]+",
+        lambda m: TTS_RESPELL_MAP.get(m.group(0).lower(), m.group(0)),
+        text,
+    )

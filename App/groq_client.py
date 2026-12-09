@@ -118,7 +118,7 @@ class GroqClient:
         set_config_val("groq_api_key", api_key.strip())
         set_config_val("groq_enabled", True)
 
-    def chat(self, user_prompt: str, system_prompt: Optional[str] = None, persona: Optional[str] = None, timeout: float = 3.0) -> Optional[str]:
+    def chat(self, user_prompt: str, system_prompt: Optional[str] = None, persona: Optional[str] = None, timeout: float = 2.2) -> Optional[str]:
         """
         Sends user prompt to Groq and returns Friday's dynamic spoken response.
         Returns None if unavailable, offline, or invalid.
@@ -177,7 +177,7 @@ class GroqClient:
             "model": target_model,
             "messages": messages,
             "temperature": 0.7,
-            "max_tokens": 120
+            "max_tokens": 90
         }
 
         t0 = time.perf_counter()

@@ -1216,8 +1216,8 @@ class AntigravityIsland(tk.Tk):
                           self.is_reply_view_open or self.active_sub_view or
                           self.timer_active)
 
-        # Safety watchdog: If Friday is in THINKING or WORKING for > 6.0s without an active menu/task, auto-recover to IDLE
-        if self.state in (AuraState.THINKING, AuraState.WORKING) and (now - self.state_t0 > 6.0) and not is_menu_active:
+        # Safety watchdog: If Friday is in THINKING or WORKING for > 3.8s without an active menu/task, auto-recover to IDLE
+        if self.state in (AuraState.THINKING, AuraState.WORKING) and (now - self.state_t0 > 3.8) and not is_menu_active:
             self._apply_aura(AuraState.IDLE, "")
             self.status_title = "Friday Active 🚀"
             self.status_detail = "Ready for your next command, Sir."

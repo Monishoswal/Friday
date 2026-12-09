@@ -64,13 +64,21 @@ class LLMRouter:
         return cfg.get("local_ai_host", "http://localhost:11434")
 
     def is_server_available(self) -> bool:
-        """Fast non-blocking check whether local Ollama server is running."""
+        """Fast cached check whether local Ollama server is running (caches offline result 30s)."""
+        now = time.monotonic() if hasattr(self, "_avail_cache_t") else 0.0
+        import time as _t
+        cur = _t.monotonic()
+        if cur - getattr(self, "_avail_cache_t", -999.0) < 30.0:
+            return bool(getattr(self, "_avail_cache_val", False))
         try:
             host = self.get_host()
-            r = requests.get(f"{host}/api/tags", timeout=0.6)
-            return r.status_code == 200
+            r = requests.get(f"{host}/api/tags", timeout=0.35)
+            ok = (r.status_code == 200)
         except Exception:
-            return False
+            ok = False
+        self._avail_cache_t = cur
+        self._avail_cache_val = ok
+        return ok
 
     def route_unmatched_prompt(self, user_prompt: str) -> Optional[Dict[str, Any]]:
         """

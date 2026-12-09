@@ -2371,8 +2371,10 @@ class AssistantRouter:
         try:
             from groq_client import groq_client
             if groq_client.is_enabled():
-                # Attempt intent classification for ambiguous system actions
-                if any(w in clean_prompt for w in ["open", "launch", "play", "timer", "start"]):
+                # Attempt intent classification only for short imperative commands (avoids double LLM latency on chat)
+                words = clean_prompt.split()
+                is_question = "?" in raw or (words and words[0] in ("how", "what", "why", "when", "who", "where", "can", "do", "is"))
+                if len(words) <= 7 and not is_question and any(w in words for w in ["open", "launch", "play", "timer", "start"]):
                     intent_data = groq_client.classify_intent(raw)
                     if intent_data and isinstance(intent_data, dict):
                         itype = str(intent_data.get("intent", "")).lower()

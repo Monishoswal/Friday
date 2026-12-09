@@ -42,6 +42,7 @@ class TestAppleUIDesignAndRenderer(unittest.TestCase):
         self.mock_app.ui_accent = "#64D2FF"
         self.mock_app.reduced_motion = False
         self.renderer = AppleIslandRenderer(self.mock_app)
+        self.renderer.reduced_motion = False
 
     # -----------------------------------------------------------------------
     # Test 1: Each state's target size and radius equal Section 2 table

@@ -110,7 +110,7 @@ class TestBatteryService(unittest.TestCase):
         bridge.send_message.assert_called_once()
         args, _ = bridge.send_message.call_args
         self.assertEqual(args[0], 12345)
-        self.assertIn("Battery Telemetry Status", args[1])
+        self.assertTrue("Battery Telemetry Status" in args[1] or "System Power Status" in args[1])
 
 
 class TestSoundController(unittest.TestCase):

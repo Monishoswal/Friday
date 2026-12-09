@@ -13,6 +13,8 @@ numpy==2.2.2
 pyperclip==1.11.0
 Pillow==12.3.0
 mss==10.2.0
+pyautogui>=0.9.54
+opencv-contrib-python>=4.9.0
 rapidfuzz==3.14.6
 pypdf==6.16.1
 requests==2.34.2

@@ -212,18 +212,17 @@ def test_telegram_auto_photo_pdf_drop(tmp_path):
         assert "Phone Drop" in bridge.send_message.call_args[0][1]
 
 
-def test_hinglish_mode_and_autodetect():
-    from groq_client import PERSONA_PROMPTS, _looks_like_hinglish
+def test_hinglish_autodetect_without_mode():
+    from groq_client import _looks_like_hinglish
     from conversation_engine import ConversationEngine
     from assistant_router import assistant_router
 
-    assert "hinglish" in PERSONA_PROMPTS
     assert _looks_like_hinglish("kya haal hai Friday") is True
     assert _looks_like_hinglish("what is the weather today") is False
 
     eng = ConversationEngine()
-    res = eng.classify_and_respond("switch to hinglish")
-    assert res and res["persona"] == "hinglish"
-    eng.set_persona("default")
+    res = eng.get_friendly_fallback("kya haal hai")
+    assert "mast" in res["reply"].lower()
+    assert eng.active_persona != "hinglish"
 
     assert assistant_router.classify_and_route("aaj ka schedule kya hai")["type"] == "CALENDAR_QUERY"

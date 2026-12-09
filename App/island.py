@@ -1813,15 +1813,9 @@ class AntigravityIsland(tk.Tk):
                     if hasattr(self, "apple_eyes") and self.apple_eyes is not None:
                         self.apple_eyes.set_mood(cur_mode)
 
-                el = now_t - getattr(self, "_mode_change_time", 0.0)
-                if el < 0.100:
-                    fade_t = 0.0
-                elif el < 0.550:
-                    fade_t = (el - 0.100) / 0.450
-                else:
-                    fade_t = 1.0
+                fade_t = 1.0
 
-                if fade_t > 0.0 and hasattr(self, "apple_eyes") and self.apple_eyes is not None:
+                if hasattr(self, "apple_eyes") and self.apple_eyes is not None:
                     draw_apple_state_content(
                         self.canvas,
                         cur_mode,

@@ -421,6 +421,7 @@ class AppleEyesEngine:
         self._cur_lid_bot2 = 0.0
         self._cur_tilt1 = 0.0
         self._cur_tilt2 = 0.0
+        self._cur_color = accent or "#64D2FF"
 
     def set_mood(self, mood: str) -> None:
         m = str(mood).lower().strip()
@@ -514,15 +515,20 @@ class AppleEyesEngine:
         st_name = getattr(self, "style", "cyber")
 
         if self.mood == "idle":
-            # Natural Cozmo saccades: discrete gaze shifts with smooth exponential settle
+            # Continuous organic figure-8 eye float + smooth Cozmo saccades + subtle living breath
             if now >= self.wander_next:
-                self.wander_target_x = random.uniform(-1.5, 1.5)
-                self.wander_target_y = random.uniform(-0.6, 0.6)
-                self.wander_next = now + random.uniform(2.2, 4.4)
-            self.wander_x += (self.wander_target_x - self.wander_x) * min(1.0, dt * 8.0)
-            self.wander_y += (self.wander_target_y - self.wander_y) * min(1.0, dt * 8.0)
-            t_ox = self.wander_x
-            t_oy = self.wander_y
+                self.wander_target_x = random.uniform(-2.0, 2.0)
+                self.wander_target_y = random.uniform(-0.8, 0.8)
+                self.wander_next = now + random.uniform(2.0, 4.0)
+            self.wander_x += (self.wander_target_x - self.wander_x) * min(1.0, dt * 4.5)
+            self.wander_y += (self.wander_target_y - self.wander_y) * min(1.0, dt * 4.5)
+            float_x = 0.85 * math.sin(now * 0.85)
+            float_y = 0.45 * math.sin(now * 1.35)
+            breath = 0.03 * math.sin(now * 2.1)
+            t_ox = self.wander_x + float_x
+            t_oy = self.wander_y + float_y
+            t_sy1 = t_sy2 = 1.0 + breath
+            t_sx1 = t_sx2 = 1.0 - breath * 0.4
 
             # Periodic Cozmo anticipation/overshoot blink + occasional double-flutter
             if self.blink_start_time is None and now >= self.next_blink_time:
@@ -639,9 +645,14 @@ class AppleEyesEngine:
             t_sy1 = t_sy2 = 0.22
             t_sx1 = t_sx2 = 1.12
 
-        # Smooth exponential interpolation between states (fast during active blinks)
-        interp_rate = 32.0 if self.blink_start_time is not None else 15.0
+        # Smooth exponential interpolation between states (silky flowing morph, fast during blinks)
+        interp_rate = 28.0 if self.blink_start_time is not None else 9.5
         k = 1.0 - math.exp(-dt * interp_rate)
+        color_k = 1.0 - math.exp(-dt * 8.0)
+        try:
+            self._cur_color = blend_color(getattr(self, "_cur_color", color), color, color_k)
+        except Exception:
+            self._cur_color = color
         self._cur_sx1 += (t_sx1 - self._cur_sx1) * k
         self._cur_sx2 += (t_sx2 - self._cur_sx2) * k
         self._cur_sy1 += (t_sy1 - self._cur_sy1) * k
@@ -672,7 +683,7 @@ class AppleEyesEngine:
             "lid_bot2": self._cur_lid_bot2,
             "tilt1": self._cur_tilt1,
             "tilt2": self._cur_tilt2,
-            "color": color,
+            "color": getattr(self, "_cur_color", color),
             "glow": glow,
             "is_crescent": is_crescent,
             "is_wink": is_wink,
@@ -801,6 +812,10 @@ def draw_apple_state_content(canvas: Any, state_name: str, x1: float, y1: float,
                             now: float, eye_engine: AppleEyesEngine, text: str = "",
                             eye_scale: float = 1.0, fade_t: float = 1.0, speaking_text: str = ""):
     """Draws pixel-perfect Apple state content per Section 5."""
+    try:
+        eye_scale = float(eye_scale)
+    except Exception:
+        eye_scale = 1.0
     w = x2 - x1
     h = y2 - y1
     cx = (x1 + x2) / 2.0

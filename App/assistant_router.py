@@ -29,8 +29,18 @@ from user_profile import match_profile_query
 from conversation_engine import conversation_engine
 from conversation_memory import conversation_memory
 from context_tracker import context_tracker
+from hinglish_normalizer import normalize_hinglish
+from hinglish_intent_mapper import (
+    parse_hinglish_confirmation,
+    map_hinglish_intent_with_llm,
+    intent_payload_to_canonical,
+)
 
 class AssistantRouter:
+    def __init__(self):
+        self._pending_hinglish_canonical: Optional[str] = None
+        self._last_lang: str = "en"
+
     def clean_text(self, text: str) -> str:
         s = (text or "").strip().lower()
         # Normalize WhatsApp phonetic / spacing / apostrophe variants
@@ -279,7 +289,7 @@ class AssistantRouter:
             return "Stop Live GPS"
         return "Working, Sir"
 
-    def _route_internal(self, text: str) -> Dict[str, Any]:
+    def _route_internal(self, text: str, _skip_hg: bool = False) -> Dict[str, Any]:
         """
         Analyzes user input and returns an action plan dictionary.
         Uses clean ASCII strings for titles to prevent charmap encoding errors.
@@ -287,6 +297,114 @@ class AssistantRouter:
         raw = text.strip()
         lower = raw.lower()
         clean_prompt = self.clean_text(raw)
+
+        if not _skip_hg:
+            # Handle pending Hinglish dangerous-action confirmation first
+            if self._pending_hinglish_canonical:
+                decision = parse_hinglish_confirmation(raw)
+                if decision is True:
+                    pending = self._pending_hinglish_canonical
+                    self._pending_hinglish_canonical = None
+                    plan = self._route_internal(pending, _skip_hg=True)
+                    if isinstance(plan, dict):
+                        plan["_hg_confirmed"] = True
+                    return plan
+                elif decision is False:
+                    self._pending_hinglish_canonical = None
+                    return {
+                        "type": "CHITCHAT",
+                        "icon": "🛑",
+                        "title": "Cancelled",
+                        "reply": "Theek hai, nahi kar rahi, Sir.",
+                        "short_label": "Cancelled",
+                    }
+                # Otherwise new command supersedes pending confirmation
+                self._pending_hinglish_canonical = None
+
+            norm = normalize_hinglish(raw, prev_lang=self._last_lang)
+            self._last_lang = str(norm.get("lang", "en"))
+
+            if norm["lang"] != "en":
+                if norm["negated"]:
+                    return {
+                        "type": "CHITCHAT",
+                        "icon": "🛑",
+                        "title": "Cancelled",
+                        "reply": "Theek hai, nahi kar rahi, Sir.",
+                        "short_label": "Nahi Kar Rahi",
+                        "_hg_meta": norm,
+                    }
+
+                if norm["canonical_en"] == "clarify":
+                    return {
+                        "type": "CLARIFY",
+                        "icon": "❓",
+                        "title": "Clarify",
+                        "reply": "Kya band karun, Sir? App, music ya laptop?",
+                        "short_label": "Clarify?",
+                        "_hg_meta": norm,
+                    }
+
+                if norm["is_question"] and "ability_question" in norm.get("matched_rules", []):
+                    return {
+                        "type": "CHITCHAT",
+                        "icon": "✨",
+                        "title": "Friday",
+                        "reply": "Haan Sir, main ye kar sakti hoon. Karun kya?",
+                        "short_label": "Haan, Kar Sakti Hoon",
+                        "_hg_meta": norm,
+                    }
+
+                if norm["needs_confirmation"]:
+                    self._pending_hinglish_canonical = str(norm["canonical_en"])
+                    return {
+                        "type": "CONFIRM_REQUIRED",
+                        "icon": "⚠️",
+                        "title": "Confirm Action",
+                        "reply": "Pakka karna hai, Sir? Haan bolo ya nahi.",
+                        "requires_confirmation": True,
+                        "pending_canonical": norm["canonical_en"],
+                        "short_label": "Confirm?",
+                        "_hg_meta": norm,
+                    }
+
+                canon = str(norm.get("canonical_en") or "")
+                if canon and canon not in ("chat", "none", "context_followup"):
+                    plan = self._route_internal(canon, _skip_hg=True)
+                    if isinstance(plan, dict):
+                        plan["_hg_meta"] = norm
+                    return plan
+
+                if canon == "chat" and float(norm.get("confidence", 0.0)) < 0.7:
+                    payload = map_hinglish_intent_with_llm(raw)
+                    if payload:
+                        mapped_canon = intent_payload_to_canonical(payload)
+                        if mapped_canon:
+                            if payload.get("needs_confirmation"):
+                                self._pending_hinglish_canonical = mapped_canon
+                                return {
+                                    "type": "CONFIRM_REQUIRED",
+                                    "icon": "⚠️",
+                                    "title": "Confirm Action",
+                                    "reply": "Pakka karna hai, Sir? Haan bolo ya nahi.",
+                                    "requires_confirmation": True,
+                                    "pending_canonical": mapped_canon,
+                                    "short_label": "Confirm?",
+                                    "_hg_meta": norm,
+                                }
+                            plan = self._route_internal(mapped_canon, _skip_hg=True)
+                            if isinstance(plan, dict):
+                                plan["_hg_meta"] = norm
+                            return plan
+                    elif float(norm.get("confidence", 0.0)) < 0.6:
+                        return {
+                            "type": "CLARIFY",
+                            "icon": "❓",
+                            "title": "Clarify",
+                            "reply": "Samajh nahi aaya, Sir. Ek baar phir se bolo?",
+                            "short_label": "Phir Se Bolo?",
+                            "_hg_meta": norm,
+                        }
 
         # 0. Conversational Greetings & Check-ins
         if re.search(r"^(?:hi|hello|hey|good morning|good afternoon|good evening|howdy|what'?s up|yo|friday)(?:\s+(?:friday|there|bruceb))?$", clean_prompt) or re.search(r"^(?:hi|hello|hey|good morning|good afternoon|good evening|howdy|what'?s up|yo|friday)(?:\s+(?:friday|there|bruceb))?$", lower):

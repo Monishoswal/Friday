@@ -31,7 +31,7 @@ HINDI_FUNCTION_WORDS: Set[str] = {
     "gaana", "gana", "awaaz", "awaz", "aawaz", "mausam", "mosam",
     "samajh", "suna", "sunao", "sakti", "sakte", "sakoge", "raha", "rahi", "rahe",
     "bhai", "yaar", "arre", "arey", "zara", "jara",
-    "kardo", "krdo", "krde", "karde", "lelo", "chlalo", "bdao", "km", "rok",
+    "kardo", "krdo", "krde", "karde", "lelo", "chlalo", "bdao", "rok",
     "saari", "daalo", "barish", "hogi", "oopar", "tez", "khatam",
     "ek", "teen", "chaar", "char", "paanch", "panch", "chhe", "che",
     "saat", "aath", "nau", "das", "gyarah", "barah", "pandrah",
@@ -46,7 +46,7 @@ HINDI_FUNCTION_WORDS: Set[str] = {
 
 # English words that also exist in Roman Hindi; only count as Hindi if other Hindi tokens exist
 AMBIGUOUS_HINDI_WORDS: Set[str] = {
-    "do", "me", "to", "so", "the", "per", "no", "is", "are", "he", "hi", "in", "on", "ok",
+    "do", "me", "to", "so", "the", "per", "no", "is", "are", "he", "hi", "in", "on", "ok", "km",
 }
 
 # Fillers & address words stripped during command normalization (keep "friday" handled separately)

@@ -36,7 +36,7 @@ from hinglish_intent_mapper import (
     intent_payload_to_canonical,
 )
 from hinglish_replies import choose_reply_language, localize_plan_reply
-from config import load_config
+from config import load_config, set_config_val
 
 class AssistantRouter:
     def __init__(self):
@@ -301,6 +301,36 @@ class AssistantRouter:
         clean_prompt = self.clean_text(raw)
 
         if not _skip_hg:
+            # Voice & text language mode switches (persist immediately, no restart)
+            low_clean = re.sub(r"[?!.,\"']+", "", lower).strip()
+            if re.search(r"\b(?:hinglish mein bolo|hindi mode on|speak hinglish|hinglish mode on)\b", low_clean):
+                set_config_val("language_mode", "hinglish")
+                return {
+                    "type": "CHITCHAT",
+                    "icon": "🌐",
+                    "title": "Language: Hinglish",
+                    "reply": "Theek hai Sir, ab main Hinglish mein baat karungi.",
+                    "short_label": "Mode: Hinglish",
+                }
+            if re.search(r"\b(?:english mein baat karo|hindi mode off|speak english|english mode on)\b", low_clean):
+                set_config_val("language_mode", "en")
+                return {
+                    "type": "CHITCHAT",
+                    "icon": "🌐",
+                    "title": "Language: English",
+                    "reply": "Sure Sir, switching to English.",
+                    "short_label": "Mode: English",
+                }
+            if re.search(r"\b(?:language auto kar do|auto language mode|language mode auto)\b", low_clean):
+                set_config_val("language_mode", "auto")
+                return {
+                    "type": "CHITCHAT",
+                    "icon": "🌐",
+                    "title": "Language: Auto",
+                    "reply": "Done Sir, ab main aapki language mirror karungi.",
+                    "short_label": "Mode: Auto",
+                }
+
             # Handle pending Hinglish dangerous-action confirmation first
             if self._pending_hinglish_canonical:
                 decision = parse_hinglish_confirmation(raw)

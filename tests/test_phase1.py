@@ -57,7 +57,7 @@ def test_path_guard_allowed_dir():
 
         ok, msg, resolved = validate_path(test_file, [tmp_dir])
         assert ok is True
-        assert os.path.normcase(resolved) == os.path.normcase(test_file)
+        assert os.path.normcase(resolved) == os.path.normcase(os.path.realpath(test_file))
 
 
 def test_path_guard_directory_traversal():

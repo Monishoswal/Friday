@@ -144,7 +144,7 @@ def test_get_file_success_when_unlocked(monkeypatch):
                 break
             time.sleep(0.05)
         assert len(fake.sent_documents) == 1
-        assert os.path.normcase(fake.sent_documents[0]["path"]) == os.path.normcase(test_file)
+        assert os.path.normcase(fake.sent_documents[0]["path"]) == os.path.normcase(os.path.realpath(test_file))
         time.sleep(0.1)
 
 

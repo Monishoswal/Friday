@@ -1833,6 +1833,20 @@ class AntigravityIsland(tk.Tk):
                         fade_t=fade_t,
                         speaking_text=self.text
                     )
+                    try:
+                        from island_style import draw_contextual_pill_badge
+                        from routines import get_active_focus_profile
+                        draw_contextual_pill_badge(
+                            self.canvas,
+                            x2,
+                            h / 2.0,
+                            now_t,
+                            spotify_playing=bool(getattr(self, "_bg_music_active", False)),
+                            timer_progress=(getattr(self, "timer_progress", None) if getattr(self, "timer_active", False) else None),
+                            focus_profile=get_active_focus_profile(),
+                        )
+                    except Exception:
+                        pass
             else:
                 # EYES DRAWN INSIDE THE PILL ITSELF, NOT IN A SEPARATE LOBE
                 cy = min(22.0, h / 2.0)
@@ -4761,6 +4775,32 @@ class AntigravityIsland(tk.Tk):
                                 pass
                     except Exception:
                         pass
+
+                # 4. Smart Clipboard auto-trigger offer (skip in test mode)
+                if os.environ.get("FRIDAY_TEST_MODE") != "1":
+                    try:
+                        from clipboard_manager import get_clipboard_text
+                        from smart_clipboard import classify_clipboard
+                        clip_txt = (get_clipboard_text() or "").strip()
+                        if clip_txt and clip_txt != getattr(self, "_last_smart_clip_text", ""):
+                            self._last_smart_clip_text = clip_txt
+                            classified = classify_clipboard(clip_txt)
+                            if classified:
+                                self._smart_clip_offer = classified
+                                lbl = classified["label"]
+                                acts = ", ".join(classified["actions"])
+                                prev = classified["preview"]
+                                try:
+                                    self.after(
+                                        0,
+                                        lambda l=lbl, a=acts, p=prev: self._show_reply(
+                                            f"📋 {l}", f"{a}: {p}", speak=False
+                                        ),
+                                    )
+                                except Exception:
+                                    pass
+                    except Exception:
+                        pass
             finally:
                 self._proactive_inflight = False
 
@@ -4770,6 +4810,7 @@ class AntigravityIsland(tk.Tk):
         """Applies detected track state on the Tkinter UI thread."""
         try:
             is_track_playing = bool(raw_track and raw_track not in ("Spotify Active", "Spotify Desktop", "Spotify", "Spotify Free", "Spotify Premium"))
+            self._bg_music_active = is_track_playing
 
             if is_track_playing:
                 # If user manually dismissed THIS specific track with ⮌ Back, don't reopen it

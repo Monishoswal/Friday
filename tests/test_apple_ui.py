@@ -40,6 +40,7 @@ class TestAppleUIDesignAndRenderer(unittest.TestCase):
         self.mock_app.after = MagicMock(return_value="timer_123")
         self.mock_app.after_cancel = MagicMock()
         self.mock_app.ui_accent = "#64D2FF"
+        self.mock_app.reduced_motion = False
         self.renderer = AppleIslandRenderer(self.mock_app)
 
     # -----------------------------------------------------------------------

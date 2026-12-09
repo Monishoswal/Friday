@@ -1031,6 +1031,37 @@ def attach_recent_commands_to_telegram(bridge: Any):
                     bridge.send_message(chat_id, f"⚠️ Error updating location: {html.escape(str(e)[:40])}")
             return
 
+        # Automatic Quick Photo / PDF / File Drop from mobile Telegram
+        if "photo" in msg or "document" in msg:
+            try:
+                import tempfile
+                import requests as _req
+                from phone_drop import handle_phone_drop
+
+                if "photo" in msg and msg["photo"]:
+                    file_id = msg["photo"][-1].get("file_id", "")
+                    fname = f"telegram_photo_{int(time.time())}.jpg"
+                else:
+                    doc = msg.get("document", {})
+                    file_id = doc.get("file_id", "")
+                    fname = doc.get("file_name") or f"telegram_doc_{int(time.time())}.bin"
+
+                tok = getattr(bridge, "bot_token", "")
+                if file_id and tok:
+                    info = _req.get(f"https://api.telegram.org/bot{tok}/getFile", params={"file_id": file_id}, timeout=10).json()
+                    fpath = (info.get("result") or {}).get("file_path", "")
+                    if fpath:
+                        raw_bytes = _req.get(f"https://api.telegram.org/file/bot{tok}/{fpath}", timeout=20).content
+                        tmp_dest = os.path.join(tempfile.gettempdir(), os.path.basename(fname))
+                        with open(tmp_dest, "wb") as f:
+                            f.write(raw_bytes)
+                        _, drop_reply, _ = handle_phone_drop(tmp_dest)
+                        bridge.send_message(chat_id, f"📥 <b>Phone Drop:</b>\n\n{html.escape(drop_reply)}")
+                        return
+            except Exception as drop_err:
+                bridge.send_message(chat_id, f"⚠️ Phone drop error: {html.escape(str(drop_err)[:50])}")
+                return
+
         text = msg.get("text", "").strip()
         lower = text.lower()
         if text == "❌ Cancel":

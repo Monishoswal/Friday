@@ -471,6 +471,7 @@ class SettingsWindow:
         self.v_email_enabled = tk.BooleanVar(value=c.get("email_enabled", False))
         self.v_email_address = tk.StringVar(value=c.get("email_address", ""))
         self.v_email_app_password = tk.StringVar(value=c.get("email_app_password", ""))
+        self.v_google_calendar_ics_url = tk.StringVar(value=c.get("google_calendar_ics_url", ""))
 
         # Island & Appearance
         self.v_ui_style = tk.StringVar(value=c.get("ui_style", "apple"))
@@ -1287,6 +1288,8 @@ class SettingsWindow:
         self._add_entry_row(c_mail, "Gmail Address", "Your Gmail address (e.g. you@gmail.com)", self.v_email_address)
         self._add_divider(c_mail)
         self._add_entry_row(c_mail, "Gmail App Password", "Google Account -> Security -> 2-Step Verification -> App passwords", self.v_email_app_password, is_secret=True)
+        self._add_divider(c_mail)
+        self._add_entry_row(c_mail, "Google Calendar ICS URL", "Private iCal (.ics) feed URL from Google Calendar settings", self.v_google_calendar_ics_url)
         mail_test_row = tk.Frame(c_mail, bg=THEME["bg_card"])
         mail_test_row.pack(fill="x", padx=18, pady=(6, 14))
         btn_test_mail = tk.Button(
@@ -1836,6 +1839,8 @@ class SettingsWindow:
             c["email_address"] = self.v_email_address.get().strip()
         if hasattr(self, "v_email_app_password"):
             c["email_app_password"] = self.v_email_app_password.get().strip()
+        if hasattr(self, "v_google_calendar_ics_url"):
+            c["google_calendar_ics_url"] = self.v_google_calendar_ics_url.get().strip()
 
         # Island & Appearance
         c["ui_style"] = self.v_ui_style.get().strip()

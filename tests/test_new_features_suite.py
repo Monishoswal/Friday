@@ -185,3 +185,28 @@ def test_pdf_scroll_to_page_number():
     ok, msg = screen_interactor.scroll(direction="goto", unit="goto_page", count=90, target_app="pdf")
     assert ok is True
     assert "90" in msg
+
+
+def test_telegram_auto_photo_pdf_drop(tmp_path):
+    from telegram_extensions import attach_recent_commands_to_telegram
+
+    bridge = MagicMock()
+    bridge.allowed_user_id = "6352973948"
+    bridge.bot_token = "123456:TESTTOKEN"
+    bridge._handle_message = MagicMock()
+    attach_recent_commands_to_telegram(bridge)
+
+    info_resp = MagicMock()
+    info_resp.json.return_value = {"ok": True, "result": {"file_path": "docs/invoice.pdf"}}
+    file_resp = MagicMock(content=b"%PDF-1.4 dummy")
+
+    with patch("requests.get", side_effect=[info_resp, file_resp]), \
+         patch("phone_drop.handle_phone_drop", return_value=(True, "Saved PDF 'invoice.pdf'", {})) as mock_drop:
+        bridge._handle_message({
+            "from": {"id": 6352973948},
+            "chat": {"id": 6352973948},
+            "document": {"file_id": "file_abc", "file_name": "invoice.pdf"},
+        })
+        mock_drop.assert_called_once()
+        bridge.send_message.assert_called_once()
+        assert "Phone Drop" in bridge.send_message.call_args[0][1]

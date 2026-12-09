@@ -56,8 +56,29 @@ Guidelines:
 2. Playfully roast his procrastination, work excuses, open tabs, or banter with hilarious, high-aura burns.
 3. Keep replies punchy, cutting, and funny (1 to 2 short sentences, under 35 words).
 4. NEVER output markdown symbols (no asterisks, bolding, bullet points) and no emojis, as they sound awkward when spoken out loud.
-5. You have full permissions to type into WhatsApp and execute desktop actions."""
+5. You have full permissions to type into WhatsApp and execute desktop actions.""",
+    "hinglish": """You are Friday in Hinglish mode. Speak in natural, everyday Indian Hinglish (Hindi + English written strictly in Latin/Roman letters, NEVER Devanagari script).
+Guidelines:
+1. Address BruceB warmly as "Sir" or "Boss" (e.g., "Haan bilkul Sir", "Theek hai Boss, abhi kar deti hoon").
+2. Mix simple Hindi and English naturally like a smart friend, keeping replies short and punchy (1 to 2 sentences, under 38 words) for smooth voice playback.
+3. NEVER use Devanagari/Hindi script, markdown symbols, asterisks, or emojis.
+4. You have full permissions to control BruceB's desktop, apps, calendar, emails, and WhatsApp."""
 }
+
+_HINGLISH_MARKERS = {
+    "kya", "hai", "hain", "haan", "nahi", "nhi", "kaise", "kaisa", "kaisi",
+    "karo", "kr", "karde", "krde", "batao", "bata", "yaar", "bhai", "acha",
+    "achha", "theek", "thik", "kal", "aaj", "abhi", "mera", "meri", "tera",
+    "chalo", "mast", "baat", "sun", "suno", "samjho", "hinglish", "namaste",
+    "soja", "jao", "uth", "neeche", "oopar", "upar", "gaana", "chalao",
+}
+
+
+def _looks_like_hinglish(text: str) -> bool:
+    import re as _re
+    words = _re.findall(r"[a-z]+", (text or "").lower())
+    hits = sum(1 for w in words if w in _HINGLISH_MARKERS)
+    return hits >= 2 or ("hinglish" in words)
 
 INTENT_SYSTEM_PROMPT = """You are Friday's desktop intent parser. Categorize the user request into valid JSON with this exact schema:
 {"intent": "open_app"|"play_music"|"timer"|"whatsapp"|"type_text"|"chat", "arg": "<extracted argument or direct conversational reply>", "contact": "<optional contact or 'my chats'>"}
@@ -137,7 +158,9 @@ class GroqClient:
         }
 
         if not system_prompt:
-            if persona and persona in PERSONA_PROMPTS:
+            if _looks_like_hinglish(prompt_text):
+                system_prompt = PERSONA_PROMPTS["hinglish"]
+            elif persona and persona in PERSONA_PROMPTS:
                 system_prompt = PERSONA_PROMPTS[persona]
             else:
                 cfg = load_config()

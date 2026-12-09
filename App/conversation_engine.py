@@ -29,7 +29,7 @@ class ConversationEngine:
 
     def set_persona(self, persona: str) -> str:
         persona = (persona or "default").lower().strip()
-        if persona not in ("flirting", "intelligent", "nerdy", "savage", "default"):
+        if persona not in ("flirting", "intelligent", "nerdy", "savage", "hinglish", "default"):
             persona = "default"
         self.active_persona = persona
         try:
@@ -117,6 +117,18 @@ class ConversationEngine:
                 "reply": "Nerdy mode active, Boss! Power levels over nine thousand, warp drive primed, and ready for maximum geek lore.",
                 "persona": "nerdy",
                 "short_label": "Mode: Nerdy 🤓"
+            }
+
+        # Hinglish mode
+        if re.search(r"\b(?:switch to|turn on|activate|enable|enter|speak|talk in)\s+hinglish\b|\bhinglish\s+(?:mode|persona|mein)\b", p):
+            self.set_persona("hinglish")
+            return {
+                "type": "PERSONA_MODE",
+                "icon": "🇮🇳",
+                "title": "Persona: Hinglish",
+                "reply": "Hinglish mode on ho gaya hai Sir! Ab aap mujhse Hindi aur English mix mein baat kar sakte hain.",
+                "persona": "hinglish",
+                "short_label": "Mode: Hinglish"
             }
 
         # Savage mode
@@ -544,6 +556,17 @@ class ConversationEngine:
                 "Ready, Sir. Let's see if we can finish a single task today before you open another distraction."
             ]
             return {"type": "SAVAGE", "icon": "🔥", "title": "Friday: Savage", "reply": self._pick(savage_fallbacks)}
+
+        if self.active_persona == "hinglish" or any(w in p.split() for w in ("kya", "kaise", "namaste", "yaar", "bhai", "batao", "theek")):
+            if any(k in p for k in ("kya haal", "kaise ho", "kaisi ho", "how are you")):
+                return {"type": "HINGLISH", "icon": "🇮🇳", "title": "Friday: Hinglish", "reply": "Main ekdum mast hoon Sir! Aap batao, aaj kya kaam karna hai?"}
+            if self.active_persona == "hinglish":
+                hinglish_fallbacks = [
+                    "Haan bilkul Sir, main sun rahi hoon. Batao kya karna hai?",
+                    "Sab set hai Boss, aap bas hukm karo!",
+                    "Ji Sir, main ready hoon. Aaj ka kya plan hai?",
+                ]
+                return {"type": "HINGLISH", "icon": "🇮🇳", "title": "Friday: Hinglish", "reply": self._pick(hinglish_fallbacks)}
 
         recent = conversation_memory.get_recent_history(limit=4)
         facts = conversation_memory.get_all_facts()

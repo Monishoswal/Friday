@@ -343,7 +343,7 @@ class AssistantRouter:
             pass
 
         # 0.016 Google Calendar & Schedule
-        if re.search(r"\b(?:on\s+my\s+schedule|today'?s\s+schedule|my\s+calendar|upcoming\s+meetings)\b", lower):
+        if re.search(r"\b(?:on\s+my\s+schedule|today'?s\s+schedule|my\s+calendar|upcoming\s+meetings|aaj\s+ka\s+schedule|aaj\s+ka\s+plan)\b", lower):
             try:
                 from google_calendar import calendar_manager
                 sched = calendar_manager.format_today_schedule()

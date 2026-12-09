@@ -5,6 +5,7 @@ Local Offline Speech-to-Text Engine for Friday Desktop AI Agent
 3. Real-time microphone listening via sounddevice (16kHz mono) with VAD filtering
 4. Barge-in detection: halts TTS speech immediately when user begins speaking
 """
+import gc
 import os
 import sys
 import io
@@ -16,6 +17,12 @@ from typing import Optional, Callable, List
 import numpy as np
 from config import load_config
 from tts_engine import tts_engine
+from script_normalizer import normalize_stt_output
+
+HINGLISH_INITIAL_PROMPT = (
+    "Friday, Sir, BruceB, Chrome, Spotify, Notepad, VS Code, volume, timer, "
+    "screenshot, kholo, band karo, chalao, kam karo, badhao, batao."
+)
 
 MODELS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "models"))
 if not os.path.exists(MODELS_DIR):
@@ -25,6 +32,7 @@ WHISPER_DIR = os.path.join(MODELS_DIR, "whisper")
 class STTEngine:
     def __init__(self):
         self._model = None
+        self._loaded_model_name: Optional[str] = None
         self._is_loading = False
         self._lock = threading.Lock()
         self._mic_running = False
@@ -48,28 +56,57 @@ class STTEngine:
                 print(f"[STT] Background model warm start failed: {e}")
         threading.Thread(target=_bg_load, daemon=True, name="STTWarmStartThread").start()
 
+    def _resolve_model_and_lang(self):
+        cfg = load_config()
+        lang_mode = str(cfg.get("language_mode", "auto")).lower().strip()
+        if lang_mode == "en":
+            model_name = cfg.get("stt_model", "base.en")
+            stt_lang = "en"
+        else:
+            model_name = cfg.get("stt_model_hinglish", "base")
+            hint = str(cfg.get("stt_language_hint", "auto")).lower().strip()
+            stt_lang = None if hint == "auto" else hint
+        return model_name, stt_lang
+
     def _ensure_model_loaded(self):
-        """Lazy loader for faster-whisper model."""
-        if self._model is not None:
+        """Lazy loader for faster-whisper model; unloads old model before switching."""
+        model_name, _ = self._resolve_model_and_lang()
+        if self._model is not None and self._loaded_model_name == model_name:
             return self._model
 
         with self._lock:
-            if self._model is not None:
+            model_name, _ = self._resolve_model_and_lang()
+            if self._model is not None and self._loaded_model_name == model_name:
                 return self._model
+
+            # Never keep two speech models loaded on 8 GB RAM
+            if self._model is not None:
+                self._model = None
+                self._loaded_model_name = None
+                gc.collect()
 
             try:
                 from faster_whisper import WhisperModel
-                cfg = load_config()
-                model_name = cfg.get("stt_model", "base.en")
                 os.makedirs(WHISPER_DIR, exist_ok=True)
 
-                # Prefer existing local downloaded snapshot to guarantee 100% offline, instant load
                 model_target = model_name
+                direct_dir = os.path.join(WHISPER_DIR, model_name)
                 candidate_snapshots = os.path.join(WHISPER_DIR, f"models--Systran--faster-whisper-{model_name}", "snapshots")
-                if os.path.isdir(candidate_snapshots):
+                if os.path.exists(os.path.join(direct_dir, "model.bin")):
+                    model_target = direct_dir
+                elif os.path.isdir(candidate_snapshots):
                     subdirs = [os.path.join(candidate_snapshots, s) for s in os.listdir(candidate_snapshots) if os.path.isdir(os.path.join(candidate_snapshots, s))]
                     if subdirs and os.path.exists(os.path.join(subdirs[0], "model.bin")):
                         model_target = subdirs[0]
+                else:
+                    # Symlink-free download for Windows without Developer Mode
+                    try:
+                        from huggingface_hub import snapshot_download
+                        snapshot_download(f"Systran/faster-whisper-{model_name}", local_dir=direct_dir)
+                        if os.path.exists(os.path.join(direct_dir, "model.bin")):
+                            model_target = direct_dir
+                    except Exception:
+                        pass
 
                 cpu_threads = min(4, os.cpu_count() or 4)
                 if model_target != model_name:
@@ -87,9 +124,11 @@ class STTEngine:
                         cpu_threads=cpu_threads,
                         download_root=WHISPER_DIR
                     )
+                self._loaded_model_name = model_name
             except Exception as e:
                 print(f"[STT] Could not load Whisper model: {e}")
                 self._model = None
+                self._loaded_model_name = None
 
         return self._model
 
@@ -112,16 +151,22 @@ class STTEngine:
             tmp_path = tmp.name
 
         try:
+            _, stt_lang = self._resolve_model_and_lang()
             segments, info = model.transcribe(
                 tmp_path,
                 beam_size=1,
                 best_of=1,
-                language="en",
+                language=stt_lang,
                 vad_filter=True,
-                initial_prompt="Friday, Hell, sleep, pause, timer, music mode, WhatsApp, Spotify, YouTube, Chrome, Antigravity, VS Code, Discord, calculator, notepad."
+                condition_on_previous_text=False,
+                temperature=0.0,
+                no_speech_threshold=0.6,
+                log_prob_threshold=-1.0,
+                initial_prompt=HINGLISH_INITIAL_PROMPT,
             )
-            text_parts = [s.text.strip() for s in segments if s.text.strip()]
-            return " ".join(text_parts)
+            raw_text = " ".join(s.text.strip() for s in segments if s.text.strip())
+            norm_text, _ = normalize_stt_output(raw_text)
+            return norm_text
         except Exception as e:
             print(f"[STT] Transcription error: {e}")
             return ""
@@ -145,16 +190,22 @@ class STTEngine:
             if audio_data.dtype != np.float32:
                 audio_data = audio_data.astype(np.float32) / 32768.0
 
+            _, stt_lang = self._resolve_model_and_lang()
             segments, info = model.transcribe(
                 audio_data,
                 beam_size=1,
                 best_of=1,
-                language="en",
+                language=stt_lang,
                 vad_filter=True,
-                initial_prompt="Friday, Hell, sleep, pause, timer, music mode, WhatsApp, Spotify, YouTube, Chrome, Antigravity, VS Code, Discord, calculator, notepad."
+                condition_on_previous_text=False,
+                temperature=0.0,
+                no_speech_threshold=0.6,
+                log_prob_threshold=-1.0,
+                initial_prompt=HINGLISH_INITIAL_PROMPT,
             )
-            text_parts = [s.text.strip() for s in segments if s.text.strip()]
-            return " ".join(text_parts)
+            raw_text = " ".join(s.text.strip() for s in segments if s.text.strip())
+            norm_text, _ = normalize_stt_output(raw_text)
+            return norm_text
         except Exception as e:
             print(f"[STT] Numpy transcription error: {e}")
             return ""
